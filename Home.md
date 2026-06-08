@@ -77,7 +77,7 @@ Louis Smart CRM ist eine hochentwickelte, moderne Fullstack-Anwendung, die ein f
                └─────────────┬─────────────┘      └──────┬──────┘
                              │                           │ (Dual-Write)
                              ▼                           ▼
-                     [ Gemini API ]               [(PG / Local JSON)]
+                       [ LLM API ]               [(PG / Local JSON)]
 ```
 
 ---
