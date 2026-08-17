@@ -1,57 +1,92 @@
-# 📊 Wiki: Controlling Dashboard & Widget-Architektur
+# 📊 Controlling Dashboard & Widget-Architektur
 
-Das Dashboard (`src/pages/Dashboard.tsx`) ist die visuelle und analytische Kommandozentrale von **Louis Smart CRM**. Es aggregiert in Echtzeit die wichtigsten Kennzahlen (KPIs) des Unternehmens, zeigt offene Forderungen und listet fällige Genehmigungen.
+> Das Dashboard ist die **Startseite** von Louis Smart CRM — hier sehen Sie auf einen Blick, wie es Ihrem Unternehmen geht. Letzte Aktualisierung: August 2026.
 
 ---
 
-## 🏗️ 1. Struktur des Dashboards (Bento-Grid Layout)
+# 🧑‍💼 Teil 1 — Für Anwender (einfach erklärt)
 
-Das Dashboard nutzt ein modernes, responsives und hochauflösendes Grid-Layout, das sich an alle Bildschirmgrößen anpasst. Es setzt sich aus folgenden spezialisierten Widgets zusammen:
+## Was ist das Dashboard?
+
+Das Dashboard ist Ihre **digitale Kommandozentrale**. Sobald Sie sich anmelden, sehen Sie die wichtigsten Kennzahlen Ihres Unternehmens auf einer übersichtlichen Seite — ohne dass Sie irgendwo suchen müssen.
+
+## Was sehen Sie auf dem Dashboard?
+
+```
+┌────────────────────────────────────────────────────────────────┐
+│  Guten Morgen, [Name] — hier ist Ihre Übersicht                │
+├──────────────────────────────────┬─────────────────────────────┤
+│  💰 OFFENE RECHNUNGEN            │  ✅ FREIGABEN                │
+│  ─ Umsatz-Chart (letzte Monate)  │  ─ Louis-Vorschläge, die    │
+│  ─ Fälligkeits-Radar             │    auf Ihre Bestätigung     │
+│  ─ Summe offener Beträge         │    warten (z. B. neuer      │
+│                                  │    Kontakt, Rechnungs-      │
+│                                  │    entwurf)                 │
+├──────────────────────────────────┴─────────────────────────────┤
+│  🖥️ SYSTEM-STATUS                                               │
+│  ─ Läuft die Datenbank? Läuft der E-Mail-Server?               │
+│  ─ Die letzten Sicherheits-Ereignisse (Audit-Log)              │
+└────────────────────────────────────────────────────────────────┘
+```
+
+### Die drei Karten im Detail
+
+1. **💰 Offene Rechnungen** — zeigt den Umsatz der letzten Monate als Diagramm, eine Übersicht Ihrer Rechnungen nach Status (bezahlt / offen / überfällig) und die Gesamtsumme aller offenen Beträge. Ideal für die Liquiditätsplanung.
+
+2. **✅ Freigaben** — hier landen alle Vorschläge, die der KI-Assistent Louis vorbereitet hat (z. B. ein neuer Kundenkontakt oder ein Rechnungsentwurf). Sie können jeden Vorschlag mit einem Klick **annehmen oder ablehnen** — Louis kann ohne Sie nichts speichern.
+
+3. **🖥️ System-Status** — zeigt Ihnen, ob alles technisch in Ordnung ist: Datenbank verbunden? E-Mail-Server erreichbar? Dazu die letzten Einträge im Sicherheitsprotokoll.
+
+## Tipps für den Alltag
+
+* **Täglich reinschauen:** Die „Offene Rechnungen“-Karte zeigt sofort, wo Geld aussteht.
+* **Freigaben nicht liegen lassen:** Alles, was Louis vorschlägt, wartet auf Ihre Entscheidung — je schneller Sie freigeben oder ablehnen, desto flüssiger läuft Ihre Arbeit.
+* **Status-Karte im Blick behalten:** Wenn etwas nicht stimmt (z. B. E-Mail-Server nicht erreichbar), sehen Sie es hier zuerst.
+
+---
+
+# 🔧 Teil 2 — Für Entwickler (technische Details)
+
+## 1. Struktur (Bento-Grid Layout)
+
+Das Dashboard (`src/pages/Dashboard.tsx`) nutzt ein responsives Grid-Layout mit spezialisierten Widgets:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
 │  A. HEADER: Begrüßung, Mandanten-Status, Schnellauswahl                │
 ├──────────────────────────────────────┬─────────────────────────────────┤
-│                                      │                                 │
-│  B. WIDGET: OPEN INVOICES CARD       │  C. WIDGET: APPROVALS CARD      │
+│  B. OPEN INVOICES CARD               │  C. APPROVALS CARD              │
 │  (Umsatz-Charts, Fälligkeiten-Radar) │  (Ausstehende AI-Entwürfe)      │
-│                                      │                                 │
 ├──────────────────────────────────────┴─────────────────────────────────┤
-│                                                                        │
-│  D. WIDGET: SYSTEM STATUS CARD (DB-Modus, SMTP-Status, Audit-Logs)     │
-│                                                                        │
+│  D. SYSTEM STATUS CARD (DB-Modus, SMTP-Status, Audit-Vorschau)         │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
----
-
-## 📊 2. Widget-Details & Kennzahlen
+## 2. Widgets & Kennzahlen
 
 ### A. OpenInvoicesCard (`src/components/dashboard/OpenInvoicesCard.tsx`)
-Dieses Widget konzentriert sich auf die Liquidität und das Belegwesen:
-* **Umsatz-Uhr**: Ein interaktives Liniendiagramm (Recharts/D3), das die gebuchten Umsatzerlöse über die letzten Monate visualisiert.
-* **Fälligkeits-Radar**: Ein Kreisdiagramm, das Rechnungen nach Fälligkeit einteilt (z.B. *Bezahlt*, *Offen (im Zahlungsziel)*, *Mahnstufe 1 (überfällig)*).
-* **Umsatz-Summe**: Zeigt die Gesamtsumme aller unbezahlten Rechnungen an, um das Liquiditätscontrolling zu erleichtern.
+* **Umsatz-Uhr**: Interaktives Liniendiagramm (Recharts/D3) der gebuchten Umsätze der letzten Monate.
+* **Fälligkeits-Radar**: Kreisdiagramm der Rechnungen nach Status — *Bezahlt*, *Offen (im Zahlungsziel)*, *Mahnstufe/überfällig*.
+* **Umsatz-Summe**: Gesamtsumme aller unbezahlten Rechnungen (Liquiditätscontrolling).
 
 ### B. PendingApprovalsCard (`src/components/dashboard/PendingApprovalsCard.tsx`)
-Die Kontrollstelle für die Zusammenarbeit zwischen Mensch und KI:
-* **Echtzeit-Liste**: Listet alle im Hintergrund von Louis AI vorgeschlagenen Änderungen (`proposedChanges`), die noch nicht freigegeben wurden.
-* **Schnellaktionen**: Der Anwender kann Rechnungsentwürfe direkt in der Karte ansehen und sie mit einem Klick in der Datenbank abspeichern oder verwerfen.
+* **Echtzeit-Liste**: Alle von Louis AI vorgeschlagenen Änderungen (`proposedChanges`), die noch nicht freigegeben wurden.
+* **Schnellaktionen**: Entwürfe direkt in der Karte ansehen und per Klick freigeben oder verwerfen (Human-in-the-Loop).
 
 ### C. SystemStatusCard (`src/components/dashboard/SystemStatusCard.tsx`)
-Gibt direkte Rückmeldung über den technischen Gesundheitszustand der CRM-Infrastruktur:
-* **Datenbank-Zustand**: Statusanzeige, ob das System mit einer echten PostgreSQL-Datenbank (Produktion) läuft oder im sicheren lokalen Offline-Fallback-Modus (`.local_fallback_db.json`) arbeitet.
-* **SMTP-Schnittstelle**: Status des konfigurierten SMTP-Mailservers (*"Bereit / Fehler"*).
-* **Audit-Vorschau**: Die letzten drei aufgezeichneten Audit-Log-Einträge für eine sofortige Übersicht der jüngsten Systemaktivitäten.
+* **Datenbank-Zustand**: PostgreSQL (Produktion) vs. lokaler Fallback-Modus.
+* **SMTP-Schnittstelle**: Status des konfigurierten Mailservers (*Bereit / Fehler*).
+* **Audit-Vorschau**: Die letzten Audit-Log-Einträge für sofortige Systemübersicht.
 
----
+## 3. Design & Responsive-Verhalten
 
-## 🎨 3. UI-Design, Kontraste & Responsive Prefixes
+* **Farbkodierung** (Status): 🟢 `emerald` = aktiv/erfolgreich · 🟡 `amber` = schwebend/im Zahlungsziel · 🔴 `rose` = Fehler/kritisch/Mahnstufe
+* **Fluid Layout**: Widgets dehnen sich auf breiten Bildschirmen aus; auf Tablets/Mobil stapeln sie über Tailwind-Responsive-Klassen (`grid-cols-1 lg:grid-cols-3`).
+* **Interaktion**: Klickbare Kacheln reagieren mit dezentem Hover-Scale (`hover:scale-[1.01] transition-all`).
+* **i18n**: Alle UI-Texte zweisprachig (DE/EN).
 
-Um eine exzellente Benutzererfahrung zu bieten, wurden die Widgets nach strengen Designrichtlinien entworfen:
-* **Farbkodierung**: Statusanzeigen nutzen klare Farbkontraste:
-  * 🟢 **Erfolgreich/Aktiv**: `text-emerald-600 bg-emerald-50 dark:bg-emerald-950/20`
-  * 🟡 **Schwebend/Zahlungsziel**: `text-amber-600 bg-amber-50`
-  * 🔴 **Fehler/Kritisch/Mahnstufe**: `text-rose-600 bg-rose-50`
-* **Desktop-First Precision**: Widgets dehnen sich auf breiten Bildschirmen harmonisch aus (*Fluid Layout*), während sie auf Tablets und mobilen Endgeräten über Tailwind responsive Klassen (`grid-cols-1 lg:grid-cols-3`) sauber untereinander gestapelt werden.
-* **Hover-Zustände**: Jede anklickbare Status-Kachel reagiert mit einer dezenten Vergrößerung (`hover:scale-[1.01] transition-all`) für ein lebendiges Gefühl bei der Bedienung.
+## 4. Datenfluss
+
+* Kennzahlen kommen aus den tRPC-Routern (Invoices, Settings, Audit-Logs) und werden über TanStack React Query gecacht.
+* Änderungen am Freigabe-Status der `proposedChanges` werden nach Aktion sofort reflektiert (Invalidierung der Query).
+* Der Systemstatus aggregiert `getSystemStatus` (DB-Modus, SMTP-Test, Audit-Vorschau).

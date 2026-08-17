@@ -1,69 +1,130 @@
-# 🏗️ Wiki: Systemarchitektur & Datenfluss
+# 🏗️ Systemarchitektur & Datenfluss
 
-**Louis Smart CRM** wurde nach dem Paradigma einer hochperformanten, typsicheren und KI-zentrierten Fullstack-Anwendung entworfen. Dieses Dokument beschreibt die strukturellen Schichten, die Interaktionen zwischen Backend und Frontend sowie die Absicherung geschäftskritischer Prozesse.
+> Dieses Dokument erklärt, wie **Louis Smart CRM** technisch aufgebaut ist — für Anwender vereinfacht, für Entwickler im Detail. Letzte Aktualisierung: August 2026.
 
 ---
 
-## 🗺️ 1. Architektur-Übersicht (Schichtenmodell)
+# 🧑‍💼 Teil 1 — Für Anwender (einfach erklärt)
 
-Die Software gliedert sich in drei fundamentale Schatullensegmente:
+## Wie ist das System aufgebaut? (im Bild)
+
+Stellen Sie sich das System wie ein Restaurant vor:
 
 ```
-  ┌─────────────────────────────────────────────────────────────────┐
-  │ 1. PRÄSENTATIONSSCHICHT (Client: React 18, Tailwind, Recharts)  │
-  └────────────────────────────────┬────────────────────────────────┘
-                                   │
-                                   ▼ (Typsichere API-Requests via tRPC)
-  ┌─────────────────────────────────────────────────────────────────┐
-  │ 2. LOGIKSCHICHT (Server: Express + tRPC API-Router)             │
-  └────────────────┬───────────────────────────────┬────────────────┘
-                   │                               │
-                   ▼                               ▼
-  ┌─────────────────────────────────┐   ┌───────────────────────────┐
-  │ 2a. LOUIS AI ENGINE             │   │ 2b. CORE-LOGIK / RECHNUNG │
-  │ (Orchestrator, Tools, Critic)   │   │ (zugferd.ts, pdfHelper)   │
-  └────────────────┬────────────────┘   └──────────┬────────────────┘
-                   │                               │
-                   └───────────────┬───────────────┘
-                                   ▼ (Transaktionen & Datenhaltung)
-  ┌─────────────────────────────────────────────────────────────────┐
-  │ 3. DATENSCHICHT (PostgreSQL + pgvector / Local JSON Fallback)   │
-  └─────────────────────────────────────────────────────────────────┘
+┌───────────────────────────────────────────────────────┐
+│  🍽️ SERVICE (das, was Sie sehen)                      │
+│  Dashboard, Kundenlisten, Rechnungen, Chat mit Louis  │
+└──────────────────────┬────────────────────────────────┘
+                       │  Der Kellner (tRPC) bringt Bestellungen
+                       │  sicher zur Küche — immer nach dem
+                       │  gleichen, geprüften Ablauf
+                       ▼
+┌───────────────────────────────────────────────────────┐
+│  👨‍🍳 KÜCHE (die Logik)                                 │
+│  Louis (KI), Rechnungs-Engine, Workflow-Automatik,    │
+│  MCP-Verbindungen, Spracherkennung                    │
+└──────────────────────┬────────────────────────────────┘
+                       │
+                       ▼
+┌───────────────────────────────────────────────────────┐
+│  🗄️ LAGER (die Daten)                                  │
+│  Datenbank ODER lokale Datei (automatischer Wechsel)  │
+└───────────────────────────────────────────────────────┘
 ```
 
----
+**Das Wichtigste in einfachen Worten:**
 
-## 📡 2. Typsicheres Kommunikations-Protokoll (tRPC)
+* **Sie sehen nur den Service-Bereich.** Die Oberfläche („Frontend“) ist bewusst getrennt von der Logik („Backend“) — so können keine Sicherheitslücken entstehen, z. B. dass KI-Schlüssel im Browser sichtbar werden.
+* **Ihre Daten sind doppelt geschützt gespeichert.** Normalerweise in einer Datenbank. Ist diese nicht erreichbar, wechselt das System **automatisch und unbemerkt** auf eine lokale Datei — Sie merken davon nichts, und nichts geht verloren.
+* **Alles ist mandantenfähig.** Falls mehrere Firmen das System nutzen, sieht jede nur ihre eigenen Daten — wie getrennte Lagerräume.
 
-Im Gegensatz zu klassischen REST-APIs, bei denen Endpunkte lose definiert und anfällig für Typen-Veränderungen sind, nutzt diese Anwendung **tRPC** zur vollkommenen Typensynchronisation zwischen Client und Server:
+## Was bedeutet „Ereignis-gesteuert“?
 
-* **Zod-Schemata als Vertrag**: Jede tRPC-Query oder Mutation ist durch ein Zod-Schema gesichert (siehe `/src/lib/schemas.ts`).
-* **Kompilierzeitprüfung**: Ändert sich ein Feldtyp im Backend-Router, meldet der TypeScript-Compiler im Frontend sofort einen Fehler. Es gibt keine unentdeckten API-Diskrepanzen zur Laufzeit mehr.
-* **Kein API-Key-Leakage**: Das Frontend fragt niemals direkt externe APIs (wie Gemini oder Mail-Hoster) an. Der gesamte Request-Verkehr wird über tRPC im Backend ausgeführt, wodurch API-Keys sicher auf dem Server verbleiben.
-
----
-
-## 🤖 3. Der Louis AI Orchestrator & Critic Loop
-
-Die Integration künstlicher Intelligenz ist nicht bloß ein einfaches API-Wrapper-Skript, sondern ein autonomer Entscheidungs-Kreislauf:
-
-1. **Intelligenz-Eingang**: Ein Freittext-Prompt des Benutzers trifft auf den tRPC-Endpoint von `/src/server/routers/louisAi.ts`.
-2. **ReAct Orchestrator**: In `orchestrator.ts` steuert ein ReAct (Reasoning and Acting) Algorithmus das Modell. Es entscheidet autonom, ob und welche Werkzeuge (*Tools*) aufgerufen werden müssen.
-3. **Datenzugriff & RAG**: Über die dedizierten CRM- und Knowledge-Tools (in `/src/server/ai/tools/`) sucht die KI in der PostgreSQL- oder lokalen Datenbank.
-4. **The QA Critic Checking (`critic.ts`)**: Bevor Ergebnisse in die Pipeline überführt werden, läuft eine strikte, programmgestützte Plausibilitätsprüfung (Audit). Sie validiert Steuern, Formate sowie geschäftliche Logik (z.B. ob der Rechnungszahlungs-Empfänger mit der IBAN des Ausstellers übereinstimmt).
-5. **Human Approval**: Kritische Aktionen (E-Mail senden, Rechnung buchen) werden nicht direkt ausgeführt, sondern als Vorschlag im Store (`proposedChanges`) persistiert.
+Im System gibt es einen unsichtbaren „Schwarzen Brett“-Dienst: Sobald etwas passiert (z. B. eine Rechnung wird überfällig), hängt das System eine Nachricht ans Brett. Automatisierte Abläufe (Workflows), die auf diese Nachricht warten, starten dann ihre Arbeit — z. B. einen Mahnentwurf vorbereiten. Sie behalten dabei immer die Freigabe-Kontrolle.
 
 ---
 
-## 💾 4. Duales Speicherkonzept (DB Fallback Resilienz)
+# 🔧 Teil 2 — Für Entwickler (technische Details)
 
-Um eine unkomplizierte Entwicklung zu ermöglichen und gleichzeitig Stabilität im Offline-Modus zu gewährleisten, implementiert das System in `src/server/db.ts` einen dualen Speicher-Layer:
+## 1. Architektur-Übersicht (Schichtenmodell)
 
-```typescript
-export let pool: Pool | null = null;
-export let isUsingFallback = false;
+```
+┌───────────────────────────────────────────────────────────────────────┐
+│ 1. PRÄSENTATIONSSCHICHT — React 19 (Vite, Tailwind v4, i18n DE/EN)    │
+│    Dashboard · Unternehmen · Kontakte · Rechnungen · Angebote ·        │
+│    Kanban · Louis AI Studio · Council · Admin-Panel                    │
+└─────────────────────────────────┬─────────────────────────────────────┘
+                                  │ tRPC v11 (typsichere Prozeduren)
+                                  ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│ 2. LOGIKSCHICHT — Express 4 + tRPC-Router (src/server/routers/*)      │
+│                                                                       │
+│   ┌───────────────────────────┐   ┌────────────────────────────────┐  │
+│   │ 2a. LOUIS AI ENGINE       │   │ 2b. CORE-LOGIK / FACHMODULE    │  │
+│   │  ReAct-Loop (agentRuntime)│   │  ZUGFeRD (zugferd.ts), PDF,     │  │
+│   │  QA-Critic (critic.ts)    │   │  Council, Workflow-DAG, Kanban, │  │
+│   │  MCP-Bridge, Tools        │   │  MCP-Server/-Client, STT        │  │
+│   └────────────┬──────────────┘   └───────────────┬────────────────┘  │
+│                └────────────────┬─────────────────┘                    │
+│                                 ▼ (Transaktionen & Events)            │
+│            workflowEventBus: 'entity.action' → Workflow-Engine         │
+└─────────────────────────────────┬─────────────────────────────────────┘
+                                  ▼
+┌───────────────────────────────────────────────────────────────────────┐
+│ 3. DATENSCHICHT — Dual-Storage (src/server/db.ts)                     │
+│    PostgreSQL + pgvector  ODER  JSON-Fallback (.local_fallback_db)    │
+│    + Daten-Vaults (companies/contacts/knowledge_data_vault)           │
+└───────────────────────────────────────────────────────────────────────┘
 ```
 
-* **PostgreSQL Pfad**: Bei hergestellter Verbindung nutzt der Server einen gepoolten SQL-Zugriff. Komplexe Suchen nutzen geometrische Indizierungen über `pgvector`.
-* **JSON Fallback Pfad**: Schlägt die DB-Verbindung fehl, initialisiert das System ein verschlüsseltes In-Memory Spechersystem, das kontinuierlich und atomar in die Datei `.local_fallback_db.json` schreibt.
-* **Transparente API**: Die Backend-Router rufen generische Helper-Funktionen auf. Die Selektion ("Lese aus SQL" vs. "Lese aus JSON") erfolgt komplett geräuschlos im Hintergrund.
+## 2. Typsicheres Kommunikations-Protokoll (tRPC)
+
+* **Zod als Vertrag**: Jede Query/Mutation definiert `.input(Schema)` und `.output(Schema)` — Änderungen am Backend-Typ brechen sofort die Frontend-Kompilierung.
+* **Kein API-Key-Leakage**: Das Frontend fragt niemals externe APIs (Gemini, SMTP, MCP-Server) direkt an — der gesamte Traffic läuft über tRPC im Backend.
+* **Mandantenfähigkeit**: Jede Abfrage filtert über `ctx.tenantId` (`WHERE ... AND (tenant_id = $2 OR tenant_id = '1')`).
+* **REST-Ergänzungen** (in `server.ts`): `/api/mcp` (SSE + JSON-RPC), `/api/upload`, `/api/voice/transcribe`, `/api/chat`, `/api/invoices/:id/download-pdf|-xml`, `/api/notes/download/:id`, `/api/telegram/config`, `/api/health`, `/api/auth/*`.
+
+## 3. Louis AI: ReAct-Loop & QA-Critic
+
+1. **Context Setup**: Historie, Mandantenkontext, aktuelles Datum, Tool-Budget.
+2. **Dynamic ReAct Decider Loop** (max. 5 Iterationen): Fast-Path-Intent-Klassifikation aktiviert nur die benötigten Tool-Domänen (`CRM_READ`, `CRM_WRITE`, `KNOWLEDGE`, `KANBAN`, `TEMPLATES`, `WORKFLOWS`, `CORE`).
+3. **Tool-Ausführung**: Über 40 registrierte Tools + dynamisch entdeckte MCP-Tools. Schreibende Aktionen erzeugen `proposedChanges` statt direktem DB-Write (Human-in-the-Loop, Draft-Flow).
+4. **Math- & Schema-Gate** (`critic.ts`): Nettosumme + MwSt = Bruttosumme, Pflichtfelder, IBAN-Konsistenz.
+5. **Compliance- & Critique-Loop**: Sekundärer LLM-Pass prüft Tonfall, Vollständigkeit und DSGVO-Konformität.
+6. **Audit & Events**: Protokollierung in `sys_audit_log`, Emission über `workflowEventBus`.
+
+## 4. Duales Speicherkonzept (Resilienz)
+
+* **PostgreSQL-Pfad**: `pg.Pool` mit parametrisierten Queries; `pgvector` für 1536-dimensionale Embeddings (`CREATE EXTENSION IF NOT EXISTS vector;`).
+* **JSON-Fallback-Pfad**: `fallbackStore` + `saveFallbackStore()` schreiben atomar nach `.local_fallback_db.json` — inklusive In-Memory-Vektorsuche (Cosine Similarity) und selbstheilender Migrationen (Legacy-Felder, Mandanten-Normalisierung).
+* **Transparente API**: Router rufen generische Helper auf; die Selektion des Pfads erfolgt automatisch über `isUsingFallback`.
+
+## 5. Event-System & Workflow-Engine
+
+Mutationen emittieren Events über `workflowEventBus.emitEvent(tenantId, 'entity.action', payload)`:
+
+* **Kern-Entitäten**: `company.*`, `contact.*`, `invoice.*` (created, updated, finalized, paid, overdue, status_changed), `offer.*`, `kanban.*` (board/card/column/approval), `file.uploaded`, `council.session_degraded_fallback`.
+* **Workflow-Engine** (`workflowEngine.ts`): Scheduler prüft TIMER/Cron-Jobs (10-Sekunden-Heartbeat), verzögerte Schritte (`PENDING_DELAY`), Idempotenz-Guard (15-Sekunden-Sliding-Window + DB-Pipeline-Sperre).
+* **DAG-Executor** (`workflowGraphExecutor.ts`): Führt gerichtete Graphen mit Knoten ACTION/CONDITIONAL/WAIT/HUMAN_GATE/RAG/ASK_USER aus; unterstützt parallele Zweige (`next_node_ids`), Fallback-Kanten und Variablen-Interpolation (`{{customer.name}}`).
+
+## 6. Wichtige Datenbank-Tabellen
+
+| Tabelle | Inhalt |
+|---|---|
+| `auth_access_identities` | Benutzerkonten & Rollen (admin, user) |
+| `core_registry_companies` / `core_registry_contacts` | Firmen & Kontakte (inkl. Embeddings, Opt-ins) |
+| `fiscal_billing_invoices` | Rechnungen mit Positionen, Zahlungsstatus, ZUGFeRD-Metadaten |
+| `offers` | Angebote inkl. Gültigkeit & Konvertierung |
+| `core_registry_my_company_table` | Eigenes Unternehmen (Nummernkreise, Bankdaten, Logo) |
+| `kanban_boards/columns/cards/approvals` | Kanban-Pipeline |
+| `sys_louis_ai_*` | Sessions, Historien, Knowledge-Chunks, Workflows, Agent-Jobs, Memory |
+| `sys_mcp_*` | MCP-API-Keys, externe Server, Discovered Tools, OAuth-Tokens |
+| `sys_comms_*` | SMTP-Nodes, E-Mail-/Rechnungstext-/Artikel-Vorlagen, Mail-Drafts |
+| `sys_audit_log` | Append-Only-Audit-Log |
+
+## 7. Integrations-Architektur (MCP, Telegram, STT)
+
+* **MCP-Server**: SSE-Endpoint `GET /api/mcp/sse` + JSON-RPC `POST /api/mcp/message` (API-Key-Auth) — externe Clients nutzen CRM-Tools.
+* **MCP-Client-Engine** (`mcpClientEngine.ts`): Verbindet sich zu externen Servern (STDIO/HTTP), entdeckt Tools (`mcp__<server>__<tool>`-Namespace), unterstützt OAuth und Presets.
+* **Telegram-Gateway** (`services/telegram-bot-gate`): Dezentraler MCP-Client via SSE; Zero-Trust-Allowlist.
+* **STT** (`/api/voice/transcribe`): Whisper (lokal via Docker `speaches` oder OpenAI), Admin-konfigurierbar (Provider, Modell, Sprache, Device, Quantisierung).

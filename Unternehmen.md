@@ -1,54 +1,88 @@
-# 🏢 Wiki: Firmenverwaltung & Mandantenstruktur
+# 🏢 Firmenverwaltung & Mandantenstruktur
 
-Die Verwaltung von Firmen/Unternehmen in **Louis Smart CRM** unterscheidet strikt zwischen **Kunden-Unternehmen** (Debitoren/Kontakte) und dem **eigenen Unternehmen** (Mandant/Rechnungssteller).
-
----
-
-## 🏛️ 1. Unternehmenscharakteristika & Rechtspflichten
-
-Jedes in der Datenbank registrierte Kundenunternehmen erfüllt die Anforderungen an eine vollständige Stammdatenpflege nach HGB und GoBD. Das zugehörige Schema (`CompanySchema` in `src/lib/schemas.ts`) beinhaltet:
-
-* **Eindeutige Identifikatoren**:
-  * `full_legal_name`: Der offizielle Firmenname laut Handelsregister (Pflichtangabe).
-  * `short_code`: Ein interner Kurzschlüssel zur schnellen Kennzeichnung (z.B. in Rechnungsnummer-Präfixen).
-* **Steuerdaten (Geschäftsverkehr)**:
-  * `tax_vat_id`: Umsatzsteuer-Identifikationsnummer (USt-IdNr, z.B. `DE123456789`). Essentiell für B2B-Rechnungen und die Prüfung der Steuerbefreiung bei innergemeinschaftlichen Lieferungen.
-  * `tax_number`: Steuernummer beim lokalen Finanzamt.
-* **Firmensitz & Anschrift**:
-  * `street`, `house_number`, `postal_code`, `city` und `country_code` (ISO-2 Code wie `DE`, `AT`, `CH`).
-* **Finanzdaten**:
-  * `iban`, `bic_swift` und `bank_name` für automatisierte SEPA-Lastschriften oder Überweisungsträger.
-* **Behördenschnittstelle**:
-  * `leitweg_id`: Die Nummer zur automatischen Vermittlung von E-Rechnungen bei Bund und Ländern (B2G).
+> In Louis Smart CRM verwalten Sie **Unternehmen** — sowohl Ihre Kunden als auch Ihr eigenes Unternehmen. Letzte Aktualisierung: August 2026.
 
 ---
 
-## 👑 2. "My Company" vs. Kunden-Unternehmen
+# 🧑‍💼 Teil 1 — Für Anwender (einfach erklärt)
 
-Im System existiert eine logische Trennung:
+## Was ist eine „Firma“ im System?
 
-### A. Eigene Firma (Der Mandant / Rechnungssteller)
-Abgebildet über das Schema `MyCompanySchema`. Es erweitert das Standard-Firmenschema um mandantenspezifische Zusatzfelder:
-* **`invoice_number_prefix`**: Ein frei definierbares Präfix für Rechnungsnummern (z.B. `INV-`).
-* **`invoice_number_next_seq`**: Die nächste fortlaufende Rechnungsnummer. Das System erhöht diese bei jedem finalen Belegexport automatisch.
-* **`invoice_number_year_fixed`**: Schalter, ob das aktuelle Kalenderjahr fest im Rechnungsnummernkreis integriert sein soll (z.B. `INV-2026-0001`).
-* **`logo_url`**: Pfad zum eigenen Logo, das dynamisch in das visuelle PDF eingefügt wird.
+Eine Firma ist ein **Unternehmensprofil** mit allen Stammdaten, die Sie für die Geschäftsabwicklung brauchen:
+
+* **Offizieller Firmenname** (laut Handelsregister)
+* **Anschrift** (Straße, PLZ, Ort, Land)
+* **Steuerdaten** — Umsatzsteuer-ID (USt-IdNr) und Steuernummer
+* **Bankverbindung** (IBAN, BIC) für Überweisungen
+* **Geschäftsbedingungen** — Zahlungsziel (z. B. „14 Tage“), Mehrwertsteuersatz, Preisliste
+* **Bei Behörden:** die **Leitweg-ID** für E-Rechnungen (B2G)
+* **Labels/Tags** — z. B. „A-Kunde“, „Premium“, „B2B“ — für Filter und Kampagnen
+
+## Zwei Arten von Firmen — wichtig zu verstehen
+
+### 1. Ihr eigenes Unternehmen („Mein Unternehmen“)
+Das ist **Ihr** Betrieb — der Absender auf Rechnungen und Angeboten. Hier pflegen Sie:
+* Firmenname, Logo, Adresse, Bankverbindung
+* **Rechnungsnummern-Logik:** Präfix (z. B. `INV-`), ob das Jahr enthalten sein soll (z. B. `INV-2026-0001`) — die nächste Nummer vergibt das System automatisch
+
+> 👉 **Einmalig einrichten:** Admin → „Mein Unternehmen“ — danach erscheinen Ihre Daten automatisch auf jedem Beleg.
+
+### 2. Kunden-Unternehmen
+Das sind Ihre Geschäftspartner. Pro Firma können Sie **Ansprechpartner (Kontakte)** hinterlegen — einer davon kann als Hauptansprechpartner (`responsible_person`) markiert werden. Louis adressiert Schreiben dann automatisch an diese Person.
+
+## Was kann Louis für Sie tun?
+
+* **Analysen:** *„Welches Unternehmen hat im letzten Quartal den meisten Umsatz erzielt?“*
+* **Anlegen & Ändern:** *„Erstelle die Firma Ren-AI-ssance GmbH in München, IBAN DE12…“* oder *„Ändere bei der Acme AG die Telefonnummer“* — immer als **Entwurf**, den Sie freigeben.
+* **Kampagnen:** Labels werden von Louis interpretiert (z. B. „alle A-Kunden mit Zahlungsverzug finden“).
+
+## Datenschutz-Hinweis
+
+* Firmen und Kontakte können gelöscht werden, solange keine Rechnungsverbindlichkeiten bestehen.
+* Historische Rechnungen bleiben nach gesetzlicher Vorgabe revisionssicher erhalten.
+
+---
+
+# 🔧 Teil 2 — Für Entwickler (technische Details)
+
+## 1. Unternehmenscharakteristika & Rechtspflichten
+
+Das `CompanySchema` (`src/lib/schemas.ts`) deckt die Stammdatenpflege nach HGB/GoBD ab:
+
+* **Identifikatoren**: `full_legal_name` (offizieller Firmenname laut Handelsregister, Pflicht), `short_code` (interner Kurzschlüssel, z. B. für Rechnungsnummern-Präfixe)
+* **Steuerdaten**: `tax_vat_id` (USt-IdNr, z. B. `DE123456789` — essenziell für B2B & innergemeinschaftliche Lieferungen), `tax_number` (Steuernummer Finanzamt)
+* **Anschrift**: `street`, `house_number`, `postal_code`, `city`, `country_code` (ISO-2)
+* **Finanzdaten**: `iban`, `bic_swift`, `bank_name` (SEPA/Überweisung)
+* **Behördenschnittstelle**: `leitweg_id` (B2G-E-Rechnungen)
+* **Geschäftsbedingungen**: `payment_term` (Zahlungsziel), `vat_rate` (Standard-Steuersatz, Default 19 %), `currency_code`, `price_list`
+* **Organisation**: `responsible_person` (Hauptansprechpartner), `labels` (Tags wie `Premium`, `A-Kunde`, `B2B`)
+
+## 2. „My Company“ vs. Kunden-Unternehmen
+
+### A. Eigene Firma (Mandant / Rechnungssteller)
+Abgebildet über `MyCompanySchema` + Tabelle `core_registry_my_company_table`:
+* `invoice_number_prefix` (z. B. `INV-`) und `offer_number_prefix`
+* `invoice_number_next_seq` / `offer_number_next_seq` (automatische Fortschreibung bei Finalisierung)
+* `invoice_number_year_fixed` (z. B. `INV-2026-0001`)
+* `logo_url` (dynamisch in PDF eingefügt), Bankverbindung, Absenderdaten
+* Konfigurierbar im Admin-Panel (`MyCompanyForm`)
 
 ### B. Kunden-Unternehmen (Käufer / Debitoren)
-Dies sind die Kunden des System-Betreibers. Sie besitzen Eigenschaften wie `payment_term` (Zahlungsziel in Tagen, z.B. "14 Tage netto") und `vat_rate` (Standardmäßiger Steuersatz für Lieferungen an dieses Unternehmen, standardmäßig 19%).
+Eigenschaften wie `payment_term`, `vat_rate`, `price_list` — vererbt an verknüpfte Kontakte, wenn dort nicht gesetzt.
 
----
+## 3. N:1-Verbindung zu CRM-Kontakten
 
-## 👥 3. N:1 Verbindung zu CRM-Kontakten
+* **Zugehörige Kontakte**: Das Firmenprofil (`src/pages/Companies.tsx`) listet alle Kontakte mit passender `associated_company_id`.
+* **Hauptansprechpartner**: Ist `responsible_person` gesetzt, adressiert Louis AI Schreiben automatisch an diese Person.
+* **Dokumente**: Firmen können eigene Vault-Dateien (custom documents) ablegen.
 
-Über die Web-Oberfläche (`src/pages/Companies.tsx`) wird die direkte Beziehung zwischen Unternehmen und ihren Ansprechpartnern verwaltet:
-* **Zugehörige Kontakte**: Das System listet im Firmenprofil alle Mitarbeiter auf, deren `associated_company_id` der UUID der Firma entspricht.
-* **Hauptansprechpartner**: Ein bestimmter Mitarbeiter kann im Feld `responsible_person` der Firma hinterlegt werden. Ist dieses Feld ausgefüllt, adressiert Louis AI Briefe und E-Mails automatisch an diese konkrete Person.
+## 4. AI-Features für Firmenkonten
 
----
+* **Analytik**: „Welches Unternehmen hat im letzten Quartal den meisten Umsatz erzielt?“ → `crm_data_analyst` verknüpft Firmen- und Rechnungsdaten.
+* **Erstellung/Aktualisierung**: `create_company_draft` / `update_company_draft` — immer als **Freigabe-Entwurf** (Human-in-the-Loop, einheitlicher Draft-Flow).
+* **Labels**: Louis AI interpretiert Tags für Mailing-Listen oder Rabatt-Kampagnen; Workflows pflegen Labels automatisch (`AddLabel`).
 
-## 🤖 4. AI-Features für Firmenkonten
+## 5. Workflow-Anbindung
 
-Mit dem CRM-Tooling kann die KI Firmenanalysen durchführen:
-* **Analytisches Abfragen**: *"Welches Unternehmen hat im letzten Quartal den meisten Umsatz erzielt?"* -> Das System nutzt das Tool `crm_data_analyst`, um die Datenbank-Tabellen von Firmen und Rechnungen zu verknüpfen und zu aggregieren.
-* **Automatisches Tagging (`labels`)**: Firmen können mit Tags (z.B. `Premium`, `A-Kunde`, `B2B`) versehen werden. Louis AI kann diese Tags interpretieren, um gezielte Mailing-Listen oder Rabatt-Kampagnen vorzuschlagen.
+* **Events**: `company.created`, `company.updated`, `company.deleted` → Workflow-Trigger (z. B. Konsistenzprüfung, Onboarding).
+* **Reports**: Agent-Jobs (z. B. `report_contacts_quality.cjs`) liefern wöchentliche Datenqualitäts-Kennzahlen (ohne Namen, DSGVO-konform).

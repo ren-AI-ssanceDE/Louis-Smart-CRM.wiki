@@ -1,136 +1,139 @@
-# 🚀 Louis Smart CRM
+# 🤖 Louis Smart CRM
 
-> **Das intelligente, KI-gestützte Beziehungsmanagement (CRM) mit rechtssicherer, zertifizierter E-Rechnungs-Engine (ZUGFeRD 2.2+ / Factur-X 1.0) nach europäischem Standard (EN 16931).**
-
-Louis Smart CRM ist eine hochentwickelte, moderne Fullstack-Anwendung, die ein flexibles Kundenbeziehungsmanagement nahtlos mit autonomer künstlicher Intelligenz (**Louis AI**) und einer manipulationssicheren, GoBD-konformen Rechnungs-Engine verbindet.
-
----
-
-## ✨ Hauptfunktionen & Highlights
-
-### 1. 🤖 Louis AI — Der autonome CRM-Copilot
-* **State-of-the-Art ReAct Agenten-Loop**: Louis AI agiert als vollwertiger Agent, der CRM-Befehle im natürlichen Sprachfluss interpretiert, Daten abfragt, E-Mails entwirft oder Berichte zusammenstellt.
-* **Context-Aware Hybrid Search (RAG)**: Durch eine hochentwickelte Kombination aus geometrischer Vektorsuche (`pgvector` mit Kosinus-Ähnlichkeit) und klassischem Keyword-Matching liefert Louis AI hochpräzise und kontextbezogene Antworten bezüglich Kunden, Unternehmen und Rechnungsverläufen.
-* **Intelligente Fallback-Suche**: Ein robuster, In-Memory-Vektoralgorithmus garantiert den vollen Funktionsumfang der KI-Suche auch beim Betrieb außerhalb einer Cloud-Infrastruktur oder im lokalen Testmodus.
-* **Louis QA Critic Loop**: Bevor KI-generierte Daten oder Finanzentwürfe freigegeben werden, durchlaufen sie eine interne, mathematische und regulatorische Validierungsinstanz:
-  * Summenprüfungen auf Cent-Ebene (Netto + USt. = Brutto).
-  * Validierung gegen strenge Zod-Schema-Schnittstellen zur Vermeidung von Halluzinationen.
-
-### 2. 🧾 Zertifizierte E-Rechnungs-Engine (ZUGFeRD / Factur-X)
-* **100% Konformität mit EN 16931**: Vollwertige Erstellung von E-Rechnungen, die den gesetzlichen Bestimmungen (ZUGFeRD 2.2+ / Factur-X 1.0) entsprechen – Pflicht für B2B-Umsätze in Deutschland.
-* **PDF/A-3b & Mustangproject**: Visuell ansprechende Rechnungen kombiniert mit maschinenlesbarem XML-Datenstrom (Factur-X), verschmolzen über eine gehärtete Java-Infrastruktur.
-* **Präzise Rundung nach GoBD**: Finanzrechtlich einwandfreie Rundungskalkulationen (`roundFiscal`) verhindern Steuerdifferenzen selbst bei komplexen Misch-Umsatzsteuersätzen oder mehrzeiligen Großrechnungen.
-* **B2G-optimierte XRechnung**: Integrierte Unterstützung für Rechnungen an Bundesbehörden und öffentliche Auftraggeber inklusive Leitweg-ID.
-* **Hermetisch geschlossener Core**: Zum Schutz der steuerrechtlichen Zulassung ist die Rechnungs-Erstellungskernschicht (`zugferd.ts` und `pdfHelper.ts`) als **Read-Only** versiegelt, was Regressionsfehler und Sicherheitsverletzungen ausschließt.
-
-### 3. 👥 Dynamisches Kontakt- & Firmenmanagement
-* **Strukturiertes Datenjournal**: Ganzheitliche 360-Grad-Ansichten für Unternehmen und Kontaktpersonen inklusive chronologischem Interaktionsverlauf.
-* **Massenimport & CSV-Integrität**: Intuitive Werkzeuge zur Datenmigration, abgesichert durch automatische Dublettenprüfung und Datenkorrektur bei unvollständigen Postanschriften oder Telefonnummern.
-* **Intelligente Assistenten**: KI-gestützte Vorlagen-Generatoren für personalisierte Anschreiben, Vertriebse-Mails und Service-Tickets.
-
-### 4. 🔒 Sicherheit, Transparenz & DSGVO-Compliance
-* **Lückenloses Audit-Log**: Jeder Datenbankzugriff, jede Statusänderung und jeder KI-Schnittstellenaufruf wird fälschungssicher protokolliert.
-* **Datenportabilität**: Konforme Ein-Klick-Datenexporte (Download aller personenbezogenen Datensätze als JSON) zur Erfüllung von DSGVO-Auskunftsansprüchen.
-* **E-Mail & SMTP Integration**: Eigene SMTP-Einstellungen inklusive Test-Werkzeugen für den sicheren, authentifizierten Versand direkt aus dem CRM.
-* **Resiliente Datenhaltung**: Ein duales Speichersystem sichert den transparenten Umschaltbetrieb zwischen der PostgreSQL-Produktivdatenbank und einer lokalen JSON-Fallback-Datei (`.local_fallback_db.json`) ohne Datenverlust im laufenden Betrieb.
+> **Louis Smart CRM** ist eine CRM- und Rechnungssoftware mit eingebautem KI-Assistenten — für kleine und mittlere Unternehmen, die Kundenbeziehungen verwalten, rechtskonforme E-Rechnungen erstellen und Arbeitsabläufe automatisieren möchten.
+>
+> Letzte Aktualisierung: August 2026 · [Zur Wiki-Übersicht](#-wiki-übersicht)
 
 ---
 
-## 🛠️ Tech-Stack
+# 🧑‍💼 Teil 1 — Für Anwender (einfach erklärt)
 
-### Front-End (Client)
-* **React 18** mit **TypeScript**
-* **Vite** als ultraschnelles Build-Tool (HMR / Produktions-Volloptimierung)
-* **Tailwind CSS** für ein maßgeschneidertes, hochauflösendes UI-Design mit Fokus auf Typografie und Kontraste
-* **Framer Motion** für fließende Übergänge und intuitive Micro-Interaktionen
-* **tRPC Client** für durchgehende, compile-zeitgeprüfte Typensicherheit von der DB bis zum Button Click
+## Was ist Louis Smart CRM?
 
-### Back-End (Server)
-* **Node.js** mit **Express**
-* **tRPC Server** zur Realisierung typsicherer Schema-API-Schnittstellen
-* **@google/genai SDK** zur Steuerung von Gemini-Modellen auf Enterprise-Niveau
-* **Mustangproject CLI** & **pdf-lib** zur standardisierten Erzeugung valider XMP/Metadata PDF/A-3b Hybriddateien
+Louis Smart CRM ist Ihre **digitale Kunden- und Rechnungsverwaltung** — erweitert um einen **KI-Assistenten („Louis“)**, mit dem Sie per normaler Sprache arbeiten können. Statt viele Formulare auszufüllen, können Sie Louis einfach schreiben:
 
-### Datenhaltung & Infrastruktur
-* **PostgreSQL** (mit `pgvector` für die semantische KI-Suche)
-* **Local JSON Fallback DB** für unterbrechungsfreie Entwicklungsumgebungen und Offline-Szenarien
-* **Docker & Docker-Compose**: Minimalisiertes, headless Java JRE Container-Image zur reibungslosen, systemunabhängigen Rechnungsgenerierung
+> *„Lege einen neuen Kontakt für Julia Sommer an, E-Mail julia@sommer.de.“*
+> *„Erstelle eine Rechnung an die Acme AG über 5 Stunden Beratung à 150 €.“*
+> *„Welche Rechnungen sind aktuell überfällig?“*
 
----
+Louis versteht die Anweisung, bereitet alles vor — und **fragt Sie um Erlaubnis, bevor etwas gespeichert oder versendet wird**. Sie behalten immer die Kontrolle.
 
-## 🏗️ Systemarchitektur (High-Level)
+## Was können Sie mit Louis Smart CRM tun?
 
-```
-                       ┌──────────────────────────────────────┐
-                       │           React Client (UI)          │
-                       └──────────────────┬───────────────────┘
-                                          │ (Typstarke tRPC-Requests)
-                                          ▼
-                       ┌──────────────────────────────────────┐
-                       │          Express tRPC-Server         │
-                       └─────┬──────────────────────────┬─────┘
-                             │                          │
-                             ▼                          ▼
-               ┌───────────────────────────┐      ┌─────────────┐
-               │ Louis AI Orchestrator     │      │ DB-Router   │
-               │ (ReAct Loop & QA Critic)  │      │ & Fallback  │
-               └─────────────┬─────────────┘      └──────┬──────┘
-                             │                           │ (Dual-Write)
-                             ▼                           ▼
-                       [ LLM API ]               [(PG / Local JSON)]
-```
+| Bereich | Was Sie damit machen können |
+|---|---|
+| **Kunden & Kontakte** | Unternehmen und Ansprechpartner anlegen, pflegen, durchsuchen, importieren |
+| **Rechnungen & Angebote** | Belege erstellen, als **rechtskonforme E-Rechnung** (ZUGFeRD/XRechnung) versenden, Zahlungseingänge buchen |
+| **Dashboard** | Auf einen Blick: Umsätze, offene Rechnungen, überfällige Posten, Systemstatus |
+| **KI-Assistent Louis** | Per Chat oder Sprache das CRM bedienen — Louis schlägt vor, Sie geben frei |
+| **Automatisierungen** | Wiederkehrende Abläufe (z. B. Mahnungen) laufen automatisch — mit Freigabe durch Sie |
+| **Kanban-Boards** | Aufgaben und Vertriebspipeline als Karten verschieben |
+| **Telegram-Zugriff** | Ihr CRM vom Smartphone per Telegram bedienen |
+| **Berichte & Analysen** | Umsatz, Datenqualität, offene Posten — als Report oder im Chat nachfragen |
 
----
+## Wie starte ich?
 
-## 📦 Erste Schritte
+Am einfachsten starten Sie das komplette System mit einem Befehl (Docker muss installiert sein):
 
-### Voraussetzungen
-* Node.js (v18+)
-* Java Runtime (JRE 17+, wird für das Rechnungs-Rendering über Mustangproject benötigt)
-* Optional: Docker & Docker-Compose
-
-### Installation
-1. Repository klonen und Abhängigkeiten installieren:
-   ```bash
-   npm install
-   ```
-2. Kopiere die Datei `.env.example` nach `.env` und trage deine API-Schlüssel ein (z.B. `GEMINI_API_KEY`).
-3. Starte den Entwicklungsserver im lokalen Modus:
-   ```bash
-   npm run dev
-   ```
-   *Das CRM schaltet bei fehlender PostgreSQL-Verbindung automatisch auf den sicheren `.local_fallback_db.json` Modus um.*
-
-### Produktions-Build
-Erstellt eine optimierte Variante des Frontends und kompiliert den Express-Server in ein optimiertes CommonJS-Bündel:
 ```bash
-npm run build
+docker compose up --build -d
 ```
+
+Danach öffnen Sie im Browser **http://localhost:3000** und melden sich an. Ausführliche Schritt-für-Schritt-Anleitung: [Readme Installation](Readme%20Installation.md).
+
+## Gut zu wissen
+
+* **Ihre Daten bleiben bei Ihnen.** Das System kann komplett lokal auf Ihrem Rechner/Server laufen — DSGVO-konform.
+* **Louis kann nicht von alleine handeln.** Jede Änderung an Daten oder jede E-Mail geht erst nach Ihrer Freigabe raus.
+* **E-Rechnungen sind rechtssicher.** Die Rechnungs-Engine erfüllt die gesetzlichen Standards (EN 16931, ZUGFeRD, XRechnung) — die Kernkomponenten sind zertifiziert und dürfen nicht verändert werden.
+* **Zweisprachig:** Die Oberfläche gibt es auf Deutsch und Englisch.
 
 ---
 
-## 📋 Lizenz & Compliance-Hinweis
+# 🔧 Teil 2 — Für Entwickler (technische Details)
 
-Das System respektiert die deutschen Rechnungslegungsstandards nach **GoBD** und **EN 16931**.
-Bitte beachte, dass Modifikationen an den Dateien im Verzeichnis `src/lib/zugferd.ts` und `src/server/pdfHelper.ts` die Validität der erzeugten E-Rechnungen unbrauchbar machen und zur Folge haben können, dass die erzeugten Dokumente im steuerrechtlichen Sinne nicht mehr anerkannt werden.
+[![Tech Stack: TypeScript](https://img.shields.io/badge/Stack-TypeScript%20%2F%20React%20%2F%20Express-blue?style=flat-square)](https://www.typescriptlang.org/)
+[![API Protocol: tRPC](https://img.shields.io/badge/API-tRPC%20%2B%20Zod-9b4dca?style=flat-square)](https://trpc.io/)
+[![Compliance: EN 16931 & GoBD](https://img.shields.io/badge/Compliance-EN%2016931%20%7C%20GoBD%20%7C%20DSGVO-emerald?style=flat-square)](https://eur-lex.europa.eu/ELI/reg/2016/679/oj)
+[![UI: React 19](https://img.shields.io/badge/UI-React%2019%20%2F%20Tailwind%20v4-61dafb?style=flat-square)](https://react.dev/)
+[![i18n: DE / EN](https://img.shields.io/badge/i18n-DE%20%2F%20EN-009688?style=flat-square)](https://www.i18next.com/)
 
-### ⚖️ Open-Source-Lizenzierung (GPLv3)
+**Louis Smart CRM** ist eine hochperformante, typsichere und KI-zentrierte Fullstack-Anwendung: React 19 + Vite + Tailwind v4 (Client), Express 4 + tRPC v11 + Zod (Server), PostgreSQL + pgvector mit JSON-Fallback (Dual-Store), autonomer ReAct-Agent (Louis AI), zertifizierte ZUGFeRD/Factur-X-Engine, DAG-Workflow-Automatisierung, Multi-Model-Council, MCP-Server & -Client.
 
-**Louis Smart CRM** ist freie Software und wird unter den Bedingungen der **GNU General Public License, Version 3 (GPLv3)** veröffentlicht. 
+## Kern-Features (technisch)
 
-* **Lizenzgeber & Copyright-Inhaber**: [ren-AI-ssance®](https://www.ren-ai-ssance.de) — info@ren-ai-ssance.de
-* **Bedingungen**: Sie dürfen dieses Programm weiterverbreiten und/oder modifizieren unter Beachtung der GPLv3-Bestimmungen. Eine Kopie der Lizenz finden Sie in der beiliegenden Datei `LICENSE` im Root-Verzeichnis dieser Software.
+* **Louis AI Copilot**: ReAct-Entscheidungsloop, 40+ System-Tools (CRM, RAG/Wissen, Kanban, Templates, Workflows, MCP), QA-Critic, Human-in-the-Loop via `proposedChanges` / einheitlichem Draft-Flow.
+* **E-Rechnung**: ZUGFeRD 2.2+ / Factur-X 1.0 Hybrid-PDFs (PDF/A-3b), XRechnung 3.0 (B2G) mit Leitweg-ID-Validierung; zertifizierte, read-only Kernkomponenten.
+* **Dualer Speicher-Layer**: PostgreSQL + `pgvector` (1536-dim. Embeddings) oder lokaler JSON-Fallback (`.local_fallback_db.json`) — beide Pfade durch denselben Code bedient.
+* **Workflow-Automatisierung**: DAG-Editor (React Flow), Knoten ACTION/CONDITIONAL/WAIT/HUMAN_GATE/RAG/ASK_USER, Trigger MANUAL/CRM_EVENT/TIMER (inkl. 5-Felder-Cron), Dry-Run, Versionierung, Vorlagen.
+* **Council Engine**: Multi-Model-/Multi-Rollen-Debatten (Gemini, GPT, Claude, Llama …).
+* **MCP**: CRM als MCP-Server (SSE/JSON-RPC, API-Key-Auth) **und** MCP-Client (Tool-Discovery, OAuth, Presets, Namespace `mcp__<server>__<tool>`).
+* **Zusätzliche Module**: Angebote, Kanban, Agent-Jobs (Cron-Scripte/Watchdogs), Whisper-STT (Voice), Telegram-Gateway, DSGVO-Tooling (Audit-Log, Export, Löschkonzept), i18n DE/EN.
 
-### 📦 Drittanbieter-Lizenzen (Credits)
+## Architektur im Überblick
 
-Um die vollständige Gesetzeskonformität herzustellen, stützt sich dieses System auf bewährte Open-Source-Kernkomponenten:
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│  PRÄSENTATION (React 19, Vite, Tailwind v4, i18n DE/EN)              │
+│  Dashboard · Unternehmen · Kontakte · Rechnungen · Angebote ·         │
+│  Kanban · Louis AI Studio · Council · Admin-Panel                    │
+└───────────────────────────────┬──────────────────────────────────────┘
+                                ▼ (tRPC v11, voll typsicher via Zod)
+┌──────────────────────────────────────────────────────────────────────┐
+│  LOGIK (Express 4 + tRPC-Router)                                      │
+│  Louis AI ReAct-Loop · QA-Critic · Council Engine · Workflow-Engine   │
+│  (DAG-Executor + Scheduler) · MCP-Server & -Client · STT (Voice)      │
+└───────────────┬──────────────────────────────────┬───────────────────┘
+                ▼                                  ▼
+┌────────────────────────────────┐   ┌────────────────────────────────┐
+│ PostgreSQL + pgvector          │   │ JSON-Fallback (.local_          │
+│ (Embeddings 1536-dim,          │   │ fallback_db.json) — Offline/    │
+│  Mandanten-Isolation)          │   │ Entwicklungsmodus               │
+└────────────────────────────────┘   └────────────────────────────────┘
+```
 
-1. **Mustangproject Library (CII/Factur-X)**:
-   * **Funktion**: CII-XML Generierung und PDF/A-3b Zusammenführung.
-   * **Lizenz**: [Apache License v2.0](https://www.apache.org/licenses/LICENSE-2.0)
-   * **Urheber**: Mustangproject Contributors (Jochen Stärk) — [www.mustangproject.org](https://www.mustangproject.org)
-2. **pdf-lib**:
-   * **Funktion**: Dynamische PDF layout-Zeichnung und visuelle Tabellenerstellung.
-   * **Lizenz**: [MIT License](https://opensource.org/licenses/MIT)
-   * **Urheber**: Andrew Dillon & pdf-lib Contributors — [pdf-lib.js.org](https://pdf-lib.js.org)
+## Installation & Schnellstart (Kurzfassung)
 
+**Voraussetzungen:** Node.js ≥ 18 (empfohlen 20 LTS), JRE 17+ (nur E-Rechnung), PostgreSQL 14+ mit pgvector — oder JSON-Fallback ohne DB.
+
+```bash
+npm install          # Abhängigkeiten + Assets
+npm run dev          # Entwicklungsserver auf Port 3000
+```
+
+**Docker Compose** (vollständiger Stack: db, app, telegram-bot-gate, whisper, ollama):
+
+```bash
+docker compose up --build -d
+```
+
+Details: [Readme Installation](Readme%20Installation.md).
+
+## Qualitätssicherung (Gates)
+
+| Gate | Befehl |
+|---|---|
+| Projektregeln (any-Verbot, i18n, heilige Dateien) | `npm run check:rules` (pre-commit-Hook) |
+| Lint / Typen | `npm run lint` |
+| Qualitätssicherung | Interne Test-Suiten (Unit, E2E, ZUGFeRD) — nicht Teil des öffentlichen Repos |
+| E2E (Playwright, 20+ Specs) | `npm run test:e2e` |
+| ZUGFeRD-E2E | `npm run test:zugferd` |
+
+Details: [Readme Qualitätssicherung & Tests](Readme%20Qualit%C3%A4tssicherung%20%26%20Tests.md).
+
+---
+
+## 📚 Wiki-Übersicht
+
+| Bereich | Dokument |
+|---|---|
+| **Basis** | [Installation & Deployment](Readme%20Installation.md) · [Systemarchitektur](Readme%20Systemarchitektur.md) · [Tech-Stack & Regeln](Readme%20Tech-Stack.md) · [Datenmodell](Readme%20Datenbank%20%26%20Datenmodell.md) · [i18n & Sprachunterstützung](Readme%20i18n%20%26%20Sprachunterst%C3%BCtzung.md) |
+| **CRM-Kern** | [Dashboard](Readme%20Dashboard.md) · [Unternehmen](Readme%20Unternehmen.md) · [Kontakte](Readme%20Kontakte.md) · [E-Rechnung](Readme%20E-Rechnung.md) · [Angebote](Readme%20Angebote.md) · [Kanban](Readme%20Kanban.md) |
+| **KI & Automatisierung** | [Louis AI Assistent](Readme%20Louis%20AI%20Assistent.md) · [Workflows & Tools](Readme%20Workflows%20%26%20Tools.md) · [Workflow-Trigger](Readme%20Workflow-Triggers.md) · [Council Engine](Readme%20Council%20Engine.md) · [Agent-Jobs](Readme%20Agent-Jobs.md) |
+| **Integrationen** | [MCP (Server & Client)](Readme%20Model%20Context%20Protocol%20(MCP).md) · [Telegram](Readme%20Telegram.md) · [Mailing](Readme%20Mailing.md) · [Sprachsteuerung](Readme%20Sprachsteuerung%20(Voice%20%26%20STT).md) |
+| **Betrieb** | [Sicherheit & DSGVO](Readme%20Sicherheit%2C%20Transparenz%20%26%20DSGVO-Compliance.md) · [Vorlagen](Readme%20Vorlagen.md) · [Textgenerierung](Readme%20Textgenerierung.md) · [QA & Tests](Readme%20Qualit%C3%A4tssicherung%20%26%20Tests.md) |
+
+
+---
+
+> 📚 **Weiterführend:** Siehe auch [Intro](Intro) und die Modul-Dokumentation in der Seitenleiste.

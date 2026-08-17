@@ -1,30 +1,56 @@
-# 📝 Wiki: KI-Textgenerierung & Dialogsteuerung
+# 📝 KI-Textgenerierung & Dialogsteuerung
 
-Die Erstellung von Kundenanschreiben, E-Mail-Texten und Zahlungserinnerungen wird in **Louis Smart CRM** über ein integriertes Vorlagen- und KI-Generierungs-Interface gesteuert. 
-
----
-
-## 🎨 1. Das Generierungs-Interface (`src/components/AiTextGeneratorDialog.tsx`)
-
-Das Herzstück der manuellen KI-Textunterstützung im CRM ist der `AiTextGeneratorDialog`. Dieser Dialog kann aus verschiedenen Bereichen der Anwendung (z.B. beim E-Mail-Versand oder der Vorlagenverwaltung) aufgerufen werden.
-
-### Funktionsweise:
-* **Thema definieren**: Der Benutzer wählt aus, worum es in dem Schreiben gehen soll (z.B. *"Zahlungserinnerung"* oder *"Dankschreiben"*).
-* **Tonalität (Tones)**: Über Schnellwahl-Schaltflächen kann die Stimmung des Textes dynamisch angepasst werden:
-  * 🍃 **Freundlich**: Für partnerschaftliche Kundenbeziehungen und erste Erinnerungen.
-  * 🏢 **Professionell**: Der sachliche Standardton für den B2B-Geschäftsverkehr.
-  * ⚠️ **Mahnend**: Höflich, aber bestimmt zur Einforderung überfälliger Beträge.
-  * 💡 **Kreativ / Locker**: Für Marketingaktionen oder informelle Absprachen.
-* **Kontext-Einspeisung**: Der Dialog extrahiert im Hintergrund den aktuellen Kunden- und Rechnungs-Kontext (Name des Kontakts, ausstehender Betrag, Rechnungsnummer, Fälligkeitsdatum) und füttert das Gemini-Modell damit, sodass stets maßgeschneiderte Texte entstehen.
+> Louis kann für Sie **Briefe, E-Mails und Erinnerungen formulieren** — im gewünschten Ton, mit den richtigen Kundendaten, und Sie behalten die Endkontrolle. Letzte Aktualisierung: August 2026.
 
 ---
 
-## 🏗️ 2. Technischer Generierungsprozess im Backend
+# 🧑‍💼 Teil 1 — Für Anwender (einfach erklärt)
 
-Die eigentliche Textgenerierung läuft über den tRPC-Endpunkt `generateCrmText` in `/src/server/routers/settings.ts` oder `/src/server/routers/louisAi.ts`.
+## Was ist die KI-Textgenerierung?
 
-### Prompts-Strukturierung (Beispiel):
-Das Backend schickt einen reichhaltigen System-Prompt an das Gemini-Modell, der die Rahmenbedingungen festlegt:
+Ein praktischer „Schreibassistent“: Sie sagen Louis, **worüber und in welchem Ton** geschrieben werden soll — Louis entwirft den Text. Sie können ihn dann direkt bearbeiten, verfeinern oder übernehmen.
+
+## So funktioniert es
+
+1. **Thema wählen** — z. B. „Zahlungserinnerung“, „Dankschreiben“, „Angebotsbegleitung“.
+2. **Ton wählen** — mit einem Klick:
+   * 🍃 **Freundlich** — für partnerschaftliche Beziehungen, erste Erinnerungen
+   * 🏢 **Professionell** — der sachliche Standard für den Geschäftsverkehr
+   * ⚠️ **Mahnend** — höflich, aber bestimmt bei überfälligen Beträgen
+   * 💡 **Kreativ / Locker** — für Marketingaktionen oder informelle Absprachen
+3. **Kontext kommt automatisch mit** — Louis kennt den Kunden, den offenen Betrag, die Rechnungsnummer und das Fälligkeitsdatum und baut sie in den Text ein. Sie müssen nichts tippen.
+4. **Entwurf bearbeiten** — Sie können den Text ändern oder Louis verfeinern lassen:
+   * *„Mache den Text etwas kürzer.“*
+   * *„Füge hinzu, dass wir bis zum 15.06. im Betriebsurlaub sind.“*
+5. **Übernehmen** — mit einem Klick landet der Text im E-Mail-Formular (oder der Vorlage).
+
+## Wichtig zu wissen
+
+* **Sie entscheiden immer:** Der generierte Text ist ein Entwurf — nichts wird automatisch versendet.
+* **Vorlagen zuerst:** Wenn Sie eine firmeneigene Vorlage haben (mit Bankverbindung, rechtlichen Klauseln), verwendet Louis diese als Basis und verbessert nur die Formulierung. Ihre wichtigen Bausteine bleiben erhalten.
+* **Datenschutz:** Der Kontext (Kunde, Beträge) wird nur für die Text-Erstellung verwendet und nicht anderweitig weitergegeben.
+
+---
+
+# 🔧 Teil 2 — Für Entwickler (technische Details)
+
+## 1. Das Generierungs-Interface (`AiTextGeneratorDialog`)
+
+Der Dialog kann aus verschiedenen Bereichen der Anwendung aufgerufen werden (E-Mail-Versand, Vorlagenverwaltung, Angebote):
+
+* **Thema definieren**: Auswahl des Schreibens (z. B. „Zahlungserinnerung“, „Dankschreiben“).
+* **Tonalität (Tones)**:
+  * 🍃 **Freundlich** — partnerschaftliche Beziehungen, erste Erinnerungen
+  * 🏢 **Professionell** — sachlicher B2B-Standardton
+  * ⚠️ **Mahnend** — höflich, aber bestimmt bei überfälligen Beträgen
+  * 💡 **Kreativ / Locker** — Marketingaktionen, informelle Absprachen
+* **Kontext-Einspeisung**: Der Dialog extrahiert im Hintergrund Kunden- und Rechnungskontext (Name, offener Betrag, Rechnungsnummer, Fälligkeitsdatum) und speist ihn in das Modell ein.
+
+## 2. Technischer Generierungsprozess (Backend)
+
+Die Generierung läuft über den tRPC-Endpunkt `generateCrmText` bzw. `getTextGeneratorConfig` (`src/server/routers/louisAi.ts` / `settings.ts`).
+
+### Prompt-Struktur (Beispiel)
 ```typescript
 const systemPrompt = `
 Du bist Louis, der intelligente Schreibassistent für Louis Smart CRM.
@@ -36,28 +62,30 @@ Berücksichtige folgende Parameter:
 
 Regeln:
 1. Schreibe direkt im finalen Wortlaut, ohne Vorbemerkungen wie "Hier ist Ihr Text...".
-2. Verwende eine korrekte Grammatik und fehlerfreie Rechtschreibung (Deutsch).
+2. Verwende korrekte Grammatik und fehlerfreie Rechtschreibung (Deutsch).
 3. Halte dich an bewährte geschäftliche Kommunikationsstandards.
 `;
 ```
 
----
+## 3. Dynamische Platzhalter-Ersetzung
 
-## 🔁 3. Dynamische Platzhalter-Ersetzung
+Vor dem Rendern im Mail-Formular ersetzt das System Variablen automatisch:
 
-Um die Texte noch feiner abzustimmen, können auch vordefinierte Platzhalter in die Vorlagen eingebunden werden. Das System ersetzt diese Variablen vor dem Rendern im Mail-Formular automatisch:
+* `{first_name}` / `{last_name}` — Ansprechpartner
+* `{company_name}` — Kundenunternehmen
+* `{invoice_number}` — Belegnummer
+* `{due_date}` — Fälligkeitsdatum
+* `{total_amount}` — Brutto-Zahlbetrag
 
-* `{first_name}` / `{last_name}`: Name des Ansprechpartners.
-* `{company_name}`: Name des Kunden-Unternehmens.
-* `{invoice_number}`: Die zugehörige Belegnummer.
-* `{due_date}`: Das Fälligkeitsdatum der Forderung.
-* `{total_amount}`: Der Brutto-Zahlbetrag der Rechnung.
+Weitere Details: [Readme Vorlagen](Readme%20Vorlagen.md).
 
----
+## 4. Qualitätssicherung & Bearbeitung
 
-## 📈 4. Qualitätssicherung & Bearbeitung
-
-Nachdem die KI den Text generiert hat, wird dieser im Editor-Fenster des Dialogs geladen. Der Anwender kann:
+Nach der KI-Generierung kann der Anwender im Editor:
 1. Den Text direkt manuell bearbeiten.
-2. Einen Verfeinerungs-Prompt eingeben (z.B. *"Mache den Text etwas kürzer"* oder *"Füge hinzu, dass wir bis zum 15.06. im Betriebsurlaub sind"*).
-3. Die Änderungen mit einem Klick in das übergeordnete Mail-Fenster übernehmen.
+2. Einen **Verfeinerungs-Prompt** eingeben (z. B. „Mache den Text etwas kürzer“, „Erwähne unseren Betriebsurlaub bis 15.06.“).
+3. Die Änderungen per Klick in das übergeordnete Mail-/Angebotsformular übernehmen.
+
+## 5. KI-Tool `text_generator`
+
+Der Agent kann Texte direkt über das System-Tool `text_generator` (Domäne `CORE`) erzeugen — eine hochgradig konfigurierbare Text- & Branding-Engine, die dieselben Tonalitäts- und Kontextparameter nutzt. Generierte Inhalte landen als Vorschlag/Entwurf (Draft-Flow), nie direkt im Postausgang.

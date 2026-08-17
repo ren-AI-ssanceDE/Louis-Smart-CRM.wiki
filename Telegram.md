@@ -1,72 +1,89 @@
-# ✈️ Wiki: Telegram Bot Gateway (Conversational Co-Pilot)
+# ✈️ Telegram Bot Gateway (Conversational Co-Pilot)
 
-Das **Telegram Bot Gateway** ermöglicht Ihnen den direkten, abhörsicheren Zugriff auf **Louis Smart CRM** von Ihrem Smartphone aus. Anstatt sich in einer mobilen Weboberfläche anzumelden, können Sie sich ganz natürlich im Alltagsdeutsch mit Ihrem Louis AI Co-Pilot per Telegram unterhalten – so als würden Sie mit einem Kollegen chatten.
-
-Dieser Dienst läuft vollkommen lokal auf Ihrer CRM-Instanz. Es werden keine Daten an externe Drittanbieter-Cloud-Dienste (außer direkt an die verschlüsselte, offizielle Telegram API) übertragen.
+> Mit dem Telegram-Bot steuern Sie **Louis Smart CRM vom Smartphone** — einfach per Chat, als würden Sie einem Kollegen schreiben. Letzte Aktualisierung: August 2026.
 
 ---
 
-## 🛠️ 1. Schritt-für-Schritt Einrichtung
+# 🧑‍💼 Teil 1 — Für Anwender (einfach erklärt)
 
-Die Einrichtung eines eigenen Telegram-Bots ist in weniger als 3 Minuten erledigt. Folgen Sie einfach diesen vier Schritten:
+## Was ist das?
+
+Ein **persönlicher Chatbot in Ihrer Telegram-App**, der mit Ihrem CRM verbunden ist. Sie schreiben Louis eine Nachricht — und er sucht, erstellt oder analysiert für Sie, immer mit Ihrer Freigabe. Alles läuft über Ihre eigene Installation; Ihre Daten bleiben bei Ihnen.
+
+## Beispiele aus dem Alltag
+
+* 🔍 **Suchen:** *„Gibt es Kontakte in der Stadt Berlin?“* · *„Zeige mir Informationen zur Firma Acme Corp.“*
+* 🏢 **Anlegen (als Entwurf):** *„Erstelle ein neues Unternehmen namens Ren-AI-ssance GmbH in München mit IBAN DE12…“* · *„Lege einen Kontakt für Julia Sommer an (julia@sommer.de).“*
+* 🧾 **Rechnungen & Umsatz:** *„Wer steht aktuell im Zahlungsverzug?“* · *„Wie viel Netto-Umsatz hatten wir im letzten Monat?“* · *„Schreibe einen Rechnungsentwurf für die Acme AG über 5 Stunden Beratung.“*
+* 🎤 **Sprachnachrichten:** Sie können Louis auch **Sprachnachrichten** schicken — er versteht sie (Spracherkennung) und arbeitet sie ab.
+* ✅ **Freigaben:** Vorschläge von Louis erscheinen als Karten — **annehmen oder ablehnen direkt im Chat**.
+
+## Einrichtung in 4 Schritten (ca. 3 Minuten)
+
+1. **Bot erstellen:** In Telegram zu **@BotFather** → `/newbot` → Namen vergeben (muss auf `bot` enden, z. B. `LouisSmartCrm_bot`) → **Token kopieren** (langes Passwort).
+2. **Ihre ID finden:** In Telegram zu **@userinfobot** → Ihre numerische ID wird angezeigt → kopieren.
+3. **Im CRM eintragen:** Admin → **„Telegram Einstellungen“** → Status **Aktiv** → Bot-Token einfügen → Ihre ID unter „Zugelassene Telegram-IDs“ eintragen (mehrere IDs mit Komma trennen).
+4. **Testen:** **„Verbindung Testen“** → Sie erhalten eine Testnachricht → **Speichern**.
+
+## Sicherheit — wichtig zu wissen
+
+* **Nur Sie können zugreifen:** Nicht freigeschaltete Telegram-Konten werden sofort blockiert („Zugriff verweigert“). Das System ist standardmäßig verschlossen.
+* **Alles wird protokolliert:** Jede Aktion über Telegram landet im Sicherheitsprotokoll (Audit-Log).
+* **Keine Eigenmächtigkeit:** Louis erstellt nur **Entwürfe** — die finale Freigabe liegt immer bei Ihnen.
+
+---
+
+# 🔧 Teil 2 — Für Entwickler (technische Details)
+
+## 1. Schritt-für-Schritt Einrichtung (technisch)
 
 ### Schritt 1: Bot bei Telegram erstellen
-1. Öffnen Sie die Telegram-App auf Ihrem Smartphone oder Computer.
-2. Suchen Sie nach dem offiziellen Bot-Verzeichnisdienst **`@BotFather`** (achten Sie auf das blaue Verifizierungshäkchen).
-3. Starten Sie den Chat und senden Sie den Befehl `/newbot`.
-4. Folgen Sie den Anweisungen: Vergeben Sie zuerst einen **Anzeigenamen** (z. B. `Mein Louis CRM`) und anschließend einen eindeutigen **Benutzernamen**, welcher zwingend auf `bot` enden muss (z. B. `LouisSmartCrm_bot`).
-5. **WICHTIG:** Nach erfolgreicher Erstellung erhalten Sie ein langes Passwort, das sogenannte **HTTP API Token** (z. B. `123456789:ABCdefGh...`). Kopieren Sie dieses in Ihre Zwischenablage.
+1. Suchen Sie in Telegram nach **`@BotFather`** (blaues Verifizierungshäkchen).
+2. Senden Sie `/newbot`, vergeben Sie einen **Anzeigenamen** und einen **Benutzernamen** (muss auf `bot` enden, z. B. `LouisSmartCrm_bot`).
+3. **WICHTIG:** Kopieren Sie das ausgegebene **HTTP API Token** (z. B. `123456789:ABCdefGh...`).
 
 ### Schritt 2: Eigene Telegram-ID ermitteln
-Um zu verhindern, dass Fremde auf Ihr CRM zugreifen können, sperrt das System standardmäßig alle Chats, bis Ihre persönliche Telegram-ID explizit freigeschaltet wird.
-1. Suchen Sie bei Telegram nach dem Dienst **`@userinfobot`** und starten Sie den Chat.
-2. Der Bot antwortet Ihnen sofort mit Ihrer numerischen **ID** (z. B. `987654321`). Kopieren Sie diese ID ebenfalls.
+1. Suchen Sie nach **`@userinfobot`** und starten Sie den Chat.
+2. Der Bot antwortet mit Ihrer numerischen **ID** (z. B. `987654321`).
 
-### Schritt 3: Registrierung im Louis Smart CRM
-1. Melden Sie sich im CRM als Administrator an und navigieren Sie zum **Admin-Bereich**.
-2. Wechseln Sie in den Reiter **"Telegram Einstellungen"**.
-3. Setzen Sie den Gateway-Status auf **Aktiv**.
-4. Fügen Sie Ihr in Schritt 1 kopiertes **Telegram Bot Token** in das entsprechende Feld ein.
-5. Tragen Sie Ihre in Schritt 2 ermittelte **Benutzer-ID** in das Feld „Zugelassene Telegram-IDs“ ein.
-   * *Tipp:* Wenn mehrere Mitarbeiter auf denselben CRM-Knoten zugreifen dürfen, trennen Sie die IDs einfach mit einem Komma (z. B. `987654321, 112233445`).
+### Schritt 3: Registrierung im CRM (Admin → „Telegram Einstellungen“)
+1. Gateway-Status auf **Aktiv** setzen.
+2. **Telegram Bot Token** einfügen.
+3. **Zugelassene Telegram-IDs** eintragen — mehrere IDs mit Komma trennen (z. B. `987654321, 112233445`).
 
 ### Schritt 4: Verbindung testen und speichern
-1. Klicken Sie auf die Schaltfläche **„Verbindung Testen“**. 
-2. Das CRM sendet nun eine direkte verschlüsselte Testnachricht via Telegram an Ihr Smartphone.
-3. Sobald Sie die Nachricht erhalten, klicken Sie auf **„Speichern“**. Das Gateway ist nun vollautomatisch im Hintergrund aktiv!
+1. **„Verbindung Testen“** klicken → CRM sendet eine verschlüsselte Testnachricht an Ihr Smartphone.
+2. Nach Empfang **„Speichern“** klicken — das Gateway ist aktiv.
 
----
+## 2. Interaktion & Conversational UI
 
-## 💬 2. Interaktion & Conversational UI
+Senden Sie `/start` oder `hilfe` für eine klickbare Übersicht. Dank des ReAct-Agentenloops sind keine kryptischen Befehle nötig:
 
-Nach der Einrichtung können Sie Ihren Bot anschreiben. Senden Sie einfach die Nachricht `/start` oder `hilfe`, um eine klickbare Übersicht zu erhalten. 
+* 🔍 **Suchen & Finden**: „Gibt es Kontakte in der Stadt Berlin?“, „Zeige mir Informationen zum Unternehmen Acme Corp.“
+* 🏢 **Firmen & Kontakte (Entwurfsmodus)**: „Erstelle ein neues Unternehmen namens Ren-AI-ssance GmbH in München mit der IBAN DE12…“, „Lege einen Kontakt für Julia Sommer an (julia@sommer.de)“
+* 🧾 **Umsatz & Rechnungen**: „Wer steht aktuell im Zahlungsverzug?“, „Wieviel Netto-Umsatz hatten wir im letzten Monat?“, „Schreibe einen Rechnungsentwurf für die Acme AG für 5 Stunden Softwareberatung“
+* 🎤 **Sprachnachrichten**: Audionachrichten (.ogg/Opus) werden über das Whisper-STT transkribiert und verarbeitet
+* ✅ **Freigaben**: Vorgeschlagene Änderungen erscheinen als Freigabe-Karten — bestätigen oder ablehnen direkt im Chat
 
-Dank des integrierten **ReAct-Agentenloops** müssen Sie keine kryptischen Befehle lernen. Sprechen Sie mit Louis in normaler Sprache:
+## 3. Technik: Das Gateway als MCP-Client
 
-### Praktische Anwendungsbeispiele:
+Das Gateway ist der Referenz-Client des integrierten MCP-Servers:
 
-* 🔍 **Suchen & Finden:**
-  - „Gibt es Kontakte in der Stadt Berlin?“
-  - „Zeige mir Informationen zum Unternehmen Acme Corp.“
-* 🏢 **Firmen & Ansprechpartner verwalten (im Entwurfsmodus):**
-  - „Erstelle bitte ein neues Unternehmen namens Ren-AI-ssance GmbH in München mit der IBAN DE12...“
-  - „Lege einen neuen Kontakt für Julia Sommer an mit der E-Mail julia@sommer.de“
-* 🧾 **Umsatz & Rechnungsanalysen:**
-  - „Wer steht aktuell noch im Zahlungsverzug? Zeige mir alle offenen Rechnungen.“
-  - „Wieviel Netto-Umsatz haben wir im letzten Monat erzielt?“
-  - „Schreibe einen Rechnungsentwurf für die Acme AG für 5 Stunden Softwareberatung.“
+1. **SSE-Verbindung**: Beim Start verbindet es sich mit `http://app:3000/api/mcp/sse`.
+2. **Dynamic Tool Mapping**: Es fragt über `tools/list` die verfügbaren CRM-Tools ab.
+3. **Routing**: Einfache Fragen → direkt an `search_contacts` etc.; komplexe Anweisungen → `chat_with_louis` (ReAct-Loop im Backend).
+4. **Ergebnis-Aufbereitung**: Antworten werden für die Telegram-Oberfläche formatiert.
 
----
+## 4. Sicherheitskonzept & DSGVO
 
-## 🛡️ 3. Sicherheitskonzept & DSGVO-Konformität
-
-Da Geschäftsdaten und Belege absolut vertraulich sind, greifen beim Telegram-Gateway strengste Schutzmechanismen:
-
-### Zero-Trust Zugriffskontrolle (Security-Sperre)
-Nachrichten von Telegram-Konten, deren Steuerungsschlüssel oder numerische Chat-ID nicht exakt im Administrationspanel hinterlegt sind, werden **sofort blockiert**. Der unerlaubte Nutzer erhält lediglich eine Fehlermeldung (`Zugriff verweigert`). Es fließen keinerlei CRM-Informationen ab.
+### Zero-Trust Zugriffskontrolle
+Nachrichten von Telegram-Konten, deren ID nicht exakt in der Allowlist hinterlegt ist, werden **sofort blockiert** — der Absender erhält nur „Zugriff verweigert“, es fließen keinerlei CRM-Daten ab.
 
 ### Local-Only Transport
-Die gesamte Übertragung läuft direkt zwischen Ihrem lokalen Host/Docker-Container und der offiziellen, SSL-verschlüsselten Telegram API-Schnittstelle. Es gibt keine Zwischenstationen, Proxy-Server oder Cloud-Verteiler der Entwickler.
+Die Übertragung läuft direkt zwischen Ihrem Host/Docker-Container und der offiziellen Telegram-API. Keine Zwischenstationen, keine Cloud-Verteiler der Entwickler.
 
 ### Transparente Auditierung
-Jeder über Telegram initiierte Dateneingriff, jede Abfrage und jede Entwurfserstellung von Louis AI im Auftrag des Chatpartners wird lückenlos mit dem Namen des jeweiligen Nutzers im revisionssicheren **Audit-Log** der CRM-Instanz aufgezeichnet.
+Jeder über Telegram initiierte Zugriff, jede Abfrage und jeder Entwurf wird lückenlos im **Audit-Log** der CRM-Instanz aufgezeichnet.
+
+### Human-in-the-Loop
+Über Telegram erzeugte Entitäten bleiben **Entwürfe** — die finale Freigabe liegt immer beim angemeldeten Benutzer (im Chat oder im CRM-Freigabe-Center).
