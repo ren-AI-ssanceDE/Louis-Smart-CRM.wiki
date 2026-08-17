@@ -92,5 +92,5 @@ Der Connection Manager (`src/server/mcp/`) steuert den Lifecycle:
 
 ## 6. Verwandte Dokumente
 
-* [Readme Model Context Protocol (MCP)](Readme%20Model%20Context%20Protocol%20(MCP).md) — Gesamtüberblick Server + Client + Telegram
-* [Readme Louis AI Assistent](Readme%20Louis%20AI%20Assistent.md) — Tool-Integration im ReAct-Loop
+* [Readme Model Context Protocol (MCP)](Model-Context-Protocol-%28MCP).md) — Gesamtüberblick Server + Client + Telegram
+* [Readme Louis AI Assistent](Louis-AI-Assistent) — Tool-Integration im ReAct-Loop

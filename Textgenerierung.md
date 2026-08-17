@@ -77,7 +77,7 @@ Vor dem Rendern im Mail-Formular ersetzt das System Variablen automatisch:
 * `{due_date}` — Fälligkeitsdatum
 * `{total_amount}` — Brutto-Zahlbetrag
 
-Weitere Details: [Readme Vorlagen](Readme%20Vorlagen.md).
+Weitere Details: [Readme Vorlagen](Vorlagen).
 
 ## 4. Qualitätssicherung & Bearbeitung
 

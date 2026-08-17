@@ -52,7 +52,7 @@ Das System kann Sie automatisch an **ablaufende Angebote** erinnern: Mit dem Wor
 
 * `generateOfferPdf` erzeugt ein professionelles Angebots-PDF (pdf-lib) mit Logo und Firmendaten des eigenen Unternehmens.
 * **Vorlagen-Import**: Standard-Angebotsvorlagen können importiert (`importOfferTemplates`) und angepasst werden.
-* **Text- & Artikelvorlagen** werden auch im Angebotskontext genutzt (siehe [Readme Vorlagen](Readme%20Vorlagen.md)).
+* **Text- & Artikelvorlagen** werden auch im Angebotskontext genutzt (siehe [Readme Vorlagen](Vorlagen)).
 
 ## 3. KI-Unterstützung
 

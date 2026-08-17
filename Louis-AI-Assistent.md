@@ -34,7 +34,7 @@ Jede Änderung erscheint als **Freigabe-Karte** („proposedChanges“) — Sie 
 ## Zusätzliche Fähigkeiten
 
 * **Dateien hochladen:** Sie können Louis Dokumente schicken (Rechnungen, Verträge, PDFs) — er liest sie und merkt sich den Inhalt für spätere Fragen (Wissensdatenbank).
-* **Sprachbefehle:** Sprechen Sie mit Louis — er versteht Sie (Spracherkennung, siehe [Readme Sprachsteuerung](Readme%20Sprachsteuerung%20(Voice%20%26%20STT).md)).
+* **Sprachbefehle:** Sprechen Sie mit Louis — er versteht Sie (Spracherkennung, siehe [Readme Sprachsteuerung](Sprachsteuerung-%28Voice-%26-STT).md)).
 * **Gedächtnis:** Louis merkt sich dauerhafte Präferenzen („Ich bevorzuge 14 Tage Zahlungsziel“) — einstellbar und löschbar.
 * **Rückfragen:** Wenn Louis etwas nicht weiß, **fragt er Sie** statt zu raten.
 
@@ -52,7 +52,7 @@ Louis ist nach der Installation sofort verfügbar (Google-Gemini-Schlüssel in d
 * **Gedankenprotokoll-Inspektor (Thought Log)**: Der Benutzer sieht die Reasoning-Schritte des Agenten.
 * **proposedChanges-Panel**: Alle Datenmanipulationen (Kontakte, Firmen, Rechnungen, Angebote, Notizen, E-Mails) erscheinen als Freigabe-Karten — **Freigeben / Ablehnen** per Klick.
 * **Datei-Upload & RAG**: Dateien direkt im Chat hochladen (`/api/chat`, Multer) — sie werden automatisch in den Wissensspeicher indexiert.
-* **Sprachsteuerung**: Audio-Aufnahme im Chat (Whisper-STT, siehe [Readme Sprachsteuerung](Readme%20Sprachsteuerung%20(Voice%20%26%20STT).md)).
+* **Sprachsteuerung**: Audio-Aufnahme im Chat (Whisper-STT, siehe [Readme Sprachsteuerung](Sprachsteuerung-%28Voice-%26-STT).md)).
 * **i18n**: Komplett zweisprachig (DE/EN).
 
 ## 2. Funktionsweise des ReAct-Agentenloops
@@ -131,12 +131,12 @@ Jeder erzeugte Beleg durchläuft vor dem Speichern den **Louis QA Critic**:
 * **Skills**: `save_skill` legt Wissens-Skills im Vault an (Freigabe erforderlich).
 * **Sub-Agents**: `delegate_subtask` parallelisiert Teilaufgaben in isolierten Agenten (read-only).
 * **Rückfragen**: `ask_user_question` persistiert Rückfragen an den Benutzer (Governance).
-* **Council**: Für komplexe Entscheidungen kann Louis einen Multi-Model-Rat einberufen (siehe [Readme Council Engine](Readme%20Council%20Engine.md)).
-* **MCP**: Externe MCP-Server-Tools werden nahtlos in den Katalog gemerged (siehe [Readme MCP](Readme%20Model%20Context%20Protocol%20(MCP).md)).
+* **Council**: Für komplexe Entscheidungen kann Louis einen Multi-Model-Rat einberufen (siehe [Readme Council Engine](Council-Engine)).
+* **MCP**: Externe MCP-Server-Tools werden nahtlos in den Katalog gemerged (siehe [Readme MCP](Model-Context-Protocol-%28MCP).md)).
 
 ## 7. Konfiguration (Admin)
 
 * **Provider/Modell**: Gemini-API-Key + Modellwahl; alternative lokale Modelle (Ollama/OpenAI-kompatibel) über `localModelClient`.
 * **Inference-Einstellungen**: Temperatur, Token-Budget, Tool-Auswahl — im Admin-Panel (`LouisAiSettingsForm`, `GovernanceRulesTab`).
 * **Token-Überwachung**: `getTokenUsageStats` (Admin-Tab „Token-Verbrauch“, paginiert).
-* **Agent-Jobs**: zeitgesteuerte Script-/Monitor-Jobs (siehe [Readme Agent-Jobs](Readme%20Agent-Jobs.md)).
+* **Agent-Jobs**: zeitgesteuerte Script-/Monitor-Jobs (siehe [Readme Agent-Jobs](Agent-Jobs)).

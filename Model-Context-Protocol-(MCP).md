@@ -149,7 +149,7 @@ Seit 2026-08-16 ist das **Local REST API Plugin** (coddingtonbear) die Obsidian-
 
 ## 5. Das Telegram Bot Gateway als MCP-Client
 
-Der Daemon `services/telegram-bot-gate` verbindet sich beim Start per SSE mit dem MCP-Server (`http://app:3000/api/mcp/sse`), fragt die Tools ab und vermittelt Chat-Anfragen — einfache Suchen direkt, komplexe Anweisungen über `chat_with_louis`. Details: [Readme Telegram](Readme%20Telegram.md).
+Der Daemon `services/telegram-bot-gate` verbindet sich beim Start per SSE mit dem MCP-Server (`http://app:3000/api/mcp/sse`), fragt die Tools ab und vermittelt Chat-Anfragen — einfache Suchen direkt, komplexe Anweisungen über `chat_with_louis`. Details: [Readme Telegram](Telegram).
 
 ## 6. Sicherheitsaspekte & Datenhoheit
 

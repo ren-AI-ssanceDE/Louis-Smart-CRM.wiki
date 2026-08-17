@@ -105,7 +105,7 @@ Seit August 2026 ist der **DAG-Graph der einzige Workflow-Pfad** (lineare Sequen
 * **Versionierung**: `skill_version` + `version_history` (Changelog pro Workflow).
 * **Vorlagen-Bibliothek**: 1-Klick-Starter — `Zahlungserinnerung`, `Angebot nachfassen`, `Onboarding`, `Overdue-Report`.
 * **Dry-Run/Simulation**: `dryRunWorkflow` führt einen Workflow ohne Seiteneffekte aus — ideal zum Testen.
-* **Trigger**: Siehe [Readme Workflow-Triggers](Readme%20Workflow-Triggers.md).
+* **Trigger**: Siehe [Readme Workflow-Triggers](Workflow-Triggers).
 
 ## 4. Workflow-Executor & Schritt-Abarbeitung
 
@@ -125,4 +125,4 @@ Seit August 2026 ist der **DAG-Graph der einzige Workflow-Pfad** (lineare Sequen
 
 ## 5. Agent-Jobs (zeitgesteuerte Automatisierung)
 
-Zusätzlich zur Workflow-Engine unterstützt das System **Agent-Jobs** (S7): cron-artige Jobs, die Scripte ausführen oder Monitor-Läufe anstoßen (siehe [Readme Agent-Jobs](Readme%20Agent-Jobs.md)).
+Zusätzlich zur Workflow-Engine unterstützt das System **Agent-Jobs** (S7): cron-artige Jobs, die Scripte ausführen oder Monitor-Läufe anstoßen (siehe [Readme Agent-Jobs](Agent-Jobs)).

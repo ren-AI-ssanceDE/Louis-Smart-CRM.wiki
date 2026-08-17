@@ -75,4 +75,4 @@ docs/                         # Modul-Dokumentation (Anwender & Entwickler)
 
 ## Weiterführende Dokumentation
 
-Siehe [README.md](README.md) für die vollständige Wiki-Übersicht — von Installation über Architektur bis zu Sicherheit und QA.
+Siehe [README.md](Home) für die vollständige Wiki-Übersicht — von Installation über Architektur bis zu Sicherheit und QA.

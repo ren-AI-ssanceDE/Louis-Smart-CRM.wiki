@@ -97,4 +97,4 @@ const transporter = nodemailer.createTransport({
 
 ## 6. KI-Textgenerierung
 
-Der `AiTextGeneratorDialog` erstellt personalisierte Texte (freundlich / professionell / mahnend / kreativ) mit Kontext-Einspeisung (Empfänger, Betrag, Rechnungsnummer, Fälligkeit). Siehe [Readme Textgenerierung](Readme%20Textgenerierung.md).
+Der `AiTextGeneratorDialog` erstellt personalisierte Texte (freundlich / professionell / mahnend / kreativ) mit Kontext-Einspeisung (Empfänger, Betrag, Rechnungsnummer, Fälligkeit). Siehe [Readme Textgenerierung](Textgenerierung).
