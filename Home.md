@@ -39,7 +39,7 @@ Am einfachsten starten Sie das komplette System mit einem Befehl (Docker muss in
 docker compose up --build -d
 ```
 
-Danach öffnen Sie im Browser **http://localhost:3000** und melden sich an. Ausführliche Schritt-für-Schritt-Anleitung: [Readme Installation](Installation).
+Danach öffnen Sie im Browser **http://localhost:3000** und melden sich an. Ausführliche Schritt-für-Schritt-Anleitung: [Readme Installation](Readme%20Installation.md).
 
 ## Gut zu wissen
 
@@ -107,19 +107,19 @@ npm run dev          # Entwicklungsserver auf Port 3000
 docker compose up --build -d
 ```
 
-Details: [Readme Installation](Installation).
+Details: [Readme Installation](Readme%20Installation.md).
 
 ## Qualitätssicherung (Gates)
 
 | Gate | Befehl |
 |---|---|
-| Projektregeln (any-Verbot, i18n, heilige Dateien) | `npm run check:rules` (pre-commit-Hook) |
+| Projektregeln (any-Verbot, i18n, Schutz kritischer Systemdateien) | `npm run check:rules` (pre-commit-Hook) |
 | Lint / Typen | `npm run lint` |
 | Qualitätssicherung | Interne Test-Suiten (Unit, E2E, ZUGFeRD) — nicht Teil des öffentlichen Repos |
 | E2E (Playwright, 20+ Specs) | `npm run test:e2e` |
 | ZUGFeRD-E2E | `npm run test:zugferd` |
 
-Details: [Readme Qualitätssicherung & Tests](Qualit%C3%A4tssicherung-%26-Tests).
+Details: [Readme Qualitätssicherung & Tests](Readme%20Qualit%C3%A4tssicherung%20%26%20Tests.md).
 
 ---
 
@@ -127,13 +127,8 @@ Details: [Readme Qualitätssicherung & Tests](Qualit%C3%A4tssicherung-%26-Tests)
 
 | Bereich | Dokument |
 |---|---|
-| **Basis** | [Installation & Deployment](Installation) · [Systemarchitektur](Systemarchitektur) · [Tech-Stack & Regeln](Tech-Stack) · [Datenmodell](Datenbank-%26-Datenmodell) · [i18n & Sprachunterstützung](i18n-%26-Sprachunterst%C3%BCtzung) |
-| **CRM-Kern** | [Dashboard](Dashboard) · [Unternehmen](Unternehmen) · [Kontakte](Kontakte) · [E-Rechnung](E-Rechnung) · [Angebote](Angebote) · [Kanban](Kanban) |
-| **KI & Automatisierung** | [Louis AI Assistent](Louis-AI-Assistent) · [Workflows & Tools](Workflows-%26-Tools) · [Workflow-Trigger](Workflow-Triggers) · [Council Engine](Council-Engine) · [Agent-Jobs](Agent-Jobs) |
-| **Integrationen** | [MCP (Server & Client)](Model-Context-Protocol-%28MCP).md) · [Telegram](Telegram) · [Mailing](Mailing) · [Sprachsteuerung](Sprachsteuerung-%28Voice-%26-STT).md) |
-| **Betrieb** | [Sicherheit & DSGVO](Sicherheit-Transparenz-%26-DSGVO-Compliance) · [Vorlagen](Vorlagen) · [Textgenerierung](Textgenerierung) · [QA & Tests](Qualit%C3%A4tssicherung-%26-Tests) |
-
-
----
-
-> 📚 **Weiterführend:** Siehe auch [Intro](Intro) und die Modul-Dokumentation in der Seitenleiste.
+| **Basis** | [Installation & Deployment](Readme%20Installation.md) · [Systemarchitektur](Readme%20Systemarchitektur.md) · [Tech-Stack & Regeln](Readme%20Tech-Stack.md) · [Datenmodell](Readme%20Datenbank%20%26%20Datenmodell.md) · [i18n & Sprachunterstützung](Readme%20i18n%20%26%20Sprachunterst%C3%BCtzung.md) |
+| **CRM-Kern** | [Dashboard](Readme%20Dashboard.md) · [Unternehmen](Readme%20Unternehmen.md) · [Kontakte](Readme%20Kontakte.md) · [E-Rechnung](Readme%20E-Rechnung.md) · [Angebote](Readme%20Angebote.md) · [Kanban](Readme%20Kanban.md) |
+| **KI & Automatisierung** | [Louis AI Assistent](Readme%20Louis%20AI%20Assistent.md) · [Workflows & Tools](Readme%20Workflows%20%26%20Tools.md) · [Workflow-Trigger](Readme%20Workflow-Triggers.md) · [Council Engine](Readme%20Council%20Engine.md) · [Agent-Jobs](Readme%20Agent-Jobs.md) |
+| **Integrationen** | [MCP (Server & Client)](Readme%20Model%20Context%20Protocol%20(MCP).md) · [Telegram](Readme%20Telegram.md) · [Mailing](Readme%20Mailing.md) · [Sprachsteuerung](Readme%20Sprachsteuerung%20(Voice%20%26%20STT).md) |
+| **Betrieb** | [Sicherheit & DSGVO](Readme%20Sicherheit%2C%20Transparenz%20%26%20DSGVO-Compliance.md) · [Vorlagen](Readme%20Vorlagen.md) · [Textgenerierung](Readme%20Textgenerierung.md) · [QA & Tests](Readme%20Qualit%C3%A4tssicherung%20%26%20Tests.md) |
