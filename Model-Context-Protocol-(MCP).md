@@ -34,7 +34,7 @@ Im Lieferumfang ist ein fertiger MCP-Server enthalten, der Ihren **Obsidian-Noti
 3. Verbinden, Tools werden automatisch erkannt und erscheinen bei Louis.
 4. Fertig — Louis kann die neuen Werkzeuge nutzen (mit Freigabe).
 
-> 💡 **Tipp für Docker-Betrieb (BUG-11, Auftrag 015):** Wenn Louis im Docker-Container läuft und der externe MCP-Server **auf dem Host-Rechner** (z. B. `localhost:9333`), dann `localhost` im Louis-Container **nicht** den Host — der Container erreicht den Host nur über `http://host.docker.internal:PORT`. Adressen, die mit `localhost:` beginnen, werden sonst nicht gefunden (Tool-Erkennung findet 0 Tools).
+> 💡 **Tipp für Docker-Betrieb:** Wenn Louis im Docker-Container läuft und der externe MCP-Server **auf dem Host-Rechner** (z. B. `localhost:9333`), dann `localhost` im Louis-Container **nicht** den Host — der Container erreicht den Host nur über `http://host.docker.internal:PORT`. Adressen, die mit `localhost:` beginnen, werden sonst nicht gefunden (Tool-Erkennung findet 0 Tools).
 
 ---
 
