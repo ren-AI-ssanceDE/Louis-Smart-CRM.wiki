@@ -1,6 +1,6 @@
 # Louis Smart CRM — Wiki
 
-* [🔌 MCP](MCP)
+
 * [🔄 Agent-Jobs](Agent-Jobs)
 * [📄 Angebote](Angebote)
 * [🧠 Council Engine](Council-Engine)
@@ -25,5 +25,4 @@
 * [🔔 Workflow-Triggers](Workflow-Triggers)
 * [⚡ Workflows & Tools](Workflows-&-Tools)
 * [🌐 i18n & Sprachen](i18n-&-Sprachunterstützung)
-* [📖 Einführung](Intro)
-* [Voice](Voice)
+

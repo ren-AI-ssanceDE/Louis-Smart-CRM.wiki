@@ -8,7 +8,7 @@
 
 ## Was ist ein „Kontakt“?
 
-Ein Kontakt ist eine **Person**, die Sie in Ihrem CRM speichern — z. B. „Julia Sommer, Einkaufsleiterin bei Acme AG“. Kontakte gehören meist zu einem **Unternehmen** (siehe [Readme Unternehmen](Unternehmen)), können aber auch einzeln stehen.
+Ein Kontakt ist eine **Person**, die Sie in Ihrem CRM speichern — z. B. „Julia Sommer, Einkaufsleiterin bei Acme AG“. Kontakte gehören meist zu einem **Unternehmen** (siehe [Readme Unternehmen](Readme%20Unternehmen.md)), können aber auch einzeln stehen.
 
 ## Was können Sie mit Kontakten tun?
 

@@ -33,7 +33,7 @@ Alles, was Louis verändert, wird Ihnen vorher als **Entwurf zur Freigabe** vorg
 
 ## Automatisierung
 
-Kanban-Aktivitäten können **Workflows auslösen** — z. B.: Sobald eine Karte in „Erledigt“ verschoben wird, wird automatisch eine Notiz im CRM erstellt. Siehe [Readme Workflow-Trigger](Workflow-Triggers).
+Kanban-Aktivitäten können **Workflows auslösen** — z. B.: Sobald eine Karte in „Erledigt“ verschoben wird, wird automatisch eine Notiz im CRM erstellt. Siehe [Readme Workflow-Trigger](Readme%20Workflow-Triggers.md).
 
 ---
 
