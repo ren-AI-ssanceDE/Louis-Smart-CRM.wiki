@@ -84,9 +84,3 @@ Das System ist **mandantenfähig**: Jede Firma/Nutzer sieht nur ihre eigenen Dat
 * **Mandanten-Isolation**: `tenant_id` auf allen Tabellen/Stores; Standard-Mandant `'1'`.
 * **Event-Driven**: Mutationen emittieren `workflowEventBus.emitEvent(tenantId, 'entity.action', payload)` → Workflow-Trigger.
 * **Revisionssicherheit**: Rechnungsdaten bleiben nach GoBD 10 Jahre erhalten; Löschungen sind kaskadierend und datenschutzkonform (siehe [Readme Sicherheit](Readme%20Sicherheit%2C%20Transparenz%20%26%20DSGVO-Compliance.md)).
-
-## 5. QA-Hinweise
-
-
-* **Testdaten-Pflicht**: QA nur mit Musterfirma GmbH-Daten und „Test Testkunde“ — niemals echte Kontakte/Unternehmen.
-* **Backups**: Vor DB-Migrationen immer ein Backup erstellen (Ablage in einem separaten Backup-Verzeichnis außerhalb des Repos).
