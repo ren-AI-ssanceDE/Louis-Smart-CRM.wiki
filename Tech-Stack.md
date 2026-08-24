@@ -15,7 +15,7 @@ Stellen Sie sich das System wie ein gut ausgestattetes Büro vor:
 | **Die Schaufenster** (Oberfläche) | Das, was Sie im Browser sehen — modern, schnell, auf Deutsch/Englisch | React 19, Vite, Tailwind CSS |
 | **Der Schreibtisch** (Server) | Die „Zentrale“, die alle Aufgaben verarbeitet und Ihre Daten verwaltet | Node.js, Express, tRPC |
 | **Der Aktenschrank** (Datenbank) | Wo Ihre Kunden, Rechnungen und Dokumente sicher liegen | PostgreSQL (mit Vektor-Suche für die KI) |
-| **Der Assistent** (KI) | Louis — das Sprachmodell, das Anweisungen versteht und Texte/Entwürfe erstellt | Cloud & lokale LLM Modelle) |
+| **Der Assistent** (KI) | Louis — das Sprachmodell, das Anweisungen versteht und Texte/Entwürfe erstellt | Google Gemini (+ optional lokale Modelle) |
 | **Die Druckerei** (Rechnungen) | Erzeugt die rechtskonformen PDF-Rechnungen | pdf-lib + Mustangproject (Java) |
 | **Der Postbote** (E-Mail) | Versendet E-Mails über Ihren Mailserver | Nodemailer (SMTP) |
 | **Das Sicherheitspersonal** (Zugang) | Stellt sicher, dass nur berechtigte Personen Zugriff haben | Auth.js |
