@@ -194,20 +194,36 @@ resolve before creating.
 ## 7. Security model and boundaries (honest)
 
 - **Incoming direction (external agent → Louis):** tool access is protected
-  by the API key and its scopes/per-tool permissions, and every write is
-  recorded in the audit log. Writes from an external MCP client are **not**
-  routed through the human approval queue — a key with `write` scope can
-  create or change records immediately. That is a deliberate design choice:
-  the key *is* the authorization, so keep scopes minimal and revoke keys you
-  no longer need.
-- **Outgoing direction (Louis → external MCP servers, e.g. Obsidian vault,
-  Google Workspace):** this direction *is* governed — external tool use is
-  configured per chat profile with its own approval flows, and the
-  approval/human-gate queue protects those calls.
-- Draft-based flows still exist where a business process requires them:
-  email campaigns create **drafts** that an explicit approval call
-  (`mail_approve_draft`) finalizes. Direct CRM record tools write
-  immediately, as shown above.
+  by the API key. Writes from an external MCP client are checked against the
+  key's scopes (`read` / `write` / `admin` / `full_access`) and, optionally,
+  a per-tool permission matrix (`tool_permissions`) that can allow or deny
+  individual actions per tool. Create and update operations execute
+  immediately with a write-scoped key — the key *is* the authorization, so
+  keep scopes minimal and revoke keys you no longer need.
+- **Destructive operations require explicit permission:** deletes (e.g.
+  `kanban_delete_card`) are executed directly when the key holds the
+  corresponding action in the per-tool permission matrix — the key *is* the
+  authorization for create, update and delete alike. An external agent can only
+  delete or modify records its key was explicitly granted, and denied actions
+  return a clear error without touching data.
+- **Column consistency is enforced:** when creating or moving Kanban cards,
+  the target column must belong to the card's board — validated on every entry
+  path and additionally guaranteed by a database-level constraint, so cards
+  can never end up in a state where they are not visible in any column.
+- **Governance-rules engine:** on top of the key scopes, a rules engine
+  (BLOCK / ASK / REQUIRE_APPROVAL / ALLOW, per entity + action) can restrict
+  agent actions further.
+- **Outgoing direction (Louis → external MCP servers):** consumption is
+  admin-controlled in three layers — (1) the server itself must be
+  registered, (2) each discovered tool must be enabled for Louis
+  (`is_enabled_for_louis`), and (3) a chat profile (created by the admin,
+  team-wide or personal, one default per tenant) determines which of those
+  tools are selectable in the chat window (`tools_json`; NULL = all
+  admin-approved tools). Tool selection in the UI only offers enabled tools.
+  Per-profile approval flows govern execution on top.
+- Draft-based flows also exist where business processes require them: email
+  campaigns create **drafts** that an explicit approval call
+  (`mail_approve_draft`) finalizes.
 - Watch **Admin → Audit-Log**: it is filterable and exportable, and it is the
   place to review what a connected agent has done.
 
